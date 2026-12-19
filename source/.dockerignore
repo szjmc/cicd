@@ -1,0 +1,9 @@
+.git
+.env
+*.pem
+*.key
+*.crt
+node_modules
+Jenkinsfile
+.source-sha
+.image-ref

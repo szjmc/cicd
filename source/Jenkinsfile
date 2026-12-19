@@ -1,0 +1,98 @@
+pipeline {
+  agent any
+  options { skipDefaultCheckout(true); disableConcurrentBuilds(); timeout(time: 40, unit: 'MINUTES'); buildDiscarder(logRotator(numToKeepStr: '20')) }
+  triggers { pollSCM('H/2 * * * *') }
+  parameters {
+    string(name: 'HARBOR', defaultValue: '8.138.91.45', description: 'Harbor 公网IP，不带协议或端口')
+    string(name: 'IMAGE_PATH', defaultValue: 'demo/app', description: 'Harbor项目/镜像')
+    string(name: 'GITOPS_URL', defaultValue: 'https://gitee.com/San_gitee/cicd-gitops.git', description: '独立 GitOps 仓库的 HTTPS 地址')
+  }
+  environment {
+    GIT_TERMINAL_PROMPT = '0'
+    HARBOR = "${params.HARBOR?.trim() ?: ''}"
+    IMAGE_PATH = "${params.IMAGE_PATH?.trim() ?: 'demo/app'}"
+    GITOPS_URL = "${params.GITOPS_URL?.trim() ?: ''}"
+  }
+  stages {
+    stage('Source and test') {
+      steps {
+        script {
+          if (!env.HARBOR || env.HARBOR == 'BUILD_PUBLIC_IP') {
+            error('请在带参数构建中填写 HARBOR（8G 构建机公网 IP），并更新 Jenkinsfile 默认值。')
+          }
+          if (!env.GITOPS_URL || env.GITOPS_URL.contains('YOUR_')) {
+            error('请填写 GITOPS_URL，即清单仓库 HTTPS 克隆地址。')
+          }
+        }
+        checkout scm
+        sh '''set -eu
+          command -v jq >/dev/null || { echo 'Jenkins 容器缺少 jq，请检查 /usr/local/bin/jq 挂载'; exit 1; }
+          jq --version
+          git rev-parse HEAD > .source-sha
+          bash scripts/test.sh
+        '''
+      }
+    }
+    stage('Build and push') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'harbor-push', usernameVariable: 'HARBOR_USER', passwordVariable: 'HARBOR_PASS')]) {
+          sh '''#!/bin/bash
+            set -Eeuo pipefail
+            set +x
+            [[ "$HARBOR" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+            [[ "$IMAGE_PATH" =~ ^[a-z0-9][a-z0-9/_-]*$ ]]
+            sha=$(cat .source-sha)
+            image="$HARBOR/$IMAGE_PATH:$sha"
+            export DOCKER_CONFIG=$(mktemp -d)
+            trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+            printf '%s' "$HARBOR_PASS" | docker login "$HARBOR" -u "$HARBOR_USER" --password-stdin
+            docker build --pull --label org.opencontainers.image.revision="$sha" -t "$image" .
+            docker push "$image"
+            ref=$(docker image inspect --format '{{index .RepoDigests 0}}' "$image")
+            digest=${ref##*@}
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            printf '%s@%s' "$image" "$digest" > .image-ref
+          '''
+        }
+      }
+    }
+    stage('Update GitOps') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'gitee-gitops-write', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
+          sh '''#!/bin/bash
+            set -Eeuo pipefail
+            set +x
+            [[ "$GITOPS_URL" =~ ^https://gitee.com/[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+(.git)?$ ]]
+            ask=$(mktemp)
+            trap 'rm -f "$ask"' EXIT
+            cat > "$ask" <<'ASK'
+#!/bin/sh
+case "$1" in *Username*) printf '%s' "$GIT_USER";; *) printf '%s' "$GIT_PASS";; esac
+ASK
+            chmod 700 "$ask"
+            export GIT_ASKPASS="$ask"
+            work=$(mktemp -d "$WORKSPACE/gitops.XXXXXX")
+            git clone --branch main "$GITOPS_URL" "$work"
+            SOURCE_SHA=$(cat .source-sha)
+            IMAGE_REF=$(cat .image-ref)
+            file="$work/apps/demo/deployment.json"
+            jq -e --arg image "$IMAGE_REF" --arg sha "$SOURCE_SHA" '
+              .spec.template.spec.containers[0].image = $image |
+              .spec.template.metadata.annotations["cicd/source-sha"] = $sha
+            ' "$file" > "$file.new"
+            mv "$file.new" "$file"
+            cd "$work"
+            git config user.name 'jenkins-bot'
+            git config user.email 'jenkins-bot@example.invalid'
+            git add apps/demo/deployment.json
+            if ! git diff --cached --quiet; then
+              git commit -m "deploy: source $SOURCE_SHA"
+              git push origin HEAD:main
+            fi
+          '''
+        }
+      }
+    }
+  }
+  post { always { deleteDir() } }
+}

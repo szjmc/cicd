@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Noto Sans CJK SC
+[*] --> RESEARCH : 创建档案
+state "RESEARCH\n研究中" as RESEARCH
+state "SCREENED\n已评分" as SCREENED
+state "REVIEWED\n已评审" as REVIEWED
+state "DECIDED\n已决策" as DECIDED
+RESEARCH --> SCREENED : 有数据评分成功
+SCREENED --> SCREENED : 重新评分
+REVIEWED --> SCREENED : 重新评分
+DECIDED --> SCREENED : 重新评分
+RESEARCH --> REVIEWED : APPROVE / REVISE
+SCREENED --> REVIEWED : APPROVE / REVISE
+DECIDED --> REVIEWED : APPROVE / REVISE
+REVIEWED --> REVIEWED : APPROVE / REVISE
+SCREENED --> RESEARCH : REJECT
+REVIEWED --> RESEARCH : REJECT
+DECIDED --> RESEARCH : REJECT
+RESEARCH --> RESEARCH : REJECT
+RESEARCH --> DECIDED : SUPPLEMENT / DELIST\n或 PRODUCE 且有评审记录
+SCREENED --> DECIDED : 同上
+REVIEWED --> DECIDED : 同上
+DECIDED --> DECIDED : 同上
+note right of DECIDED
+现状：PRODUCE 仅要求存在评审记录，
+并非检查评审结果必须为 APPROVE。
+这些服务方法未限制来源状态；
+该图不能视为严格受保护状态机。
+end note
+@enduml

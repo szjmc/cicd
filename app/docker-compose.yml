@@ -1,0 +1,40 @@
+name: hub-preview
+x-api: &api
+  image: hub-backend:local
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  env_file: ${HUB_ENV_FILE:-./hub.env}
+  environment:
+    MINIO_ENDPOINT: milvus-minio:9000
+    MILVUS_HOST: milvus-standalone
+  networks: [default, deps]
+services:
+  migrate:
+    <<: *api
+    profiles: [maintenance]
+    command: ["alembic", "upgrade", "head"]
+  hub-api:
+    <<: *api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+  worker:
+    <<: *api
+    profiles: [worker]
+    command: ["python", "-m", "scripts.run_worker"]
+    depends_on:
+      hub-api: {condition: service_healthy}
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports: ["127.0.0.1:18082:80"]
+    depends_on:
+      hub-api: {condition: service_healthy}
+networks:
+  deps:
+    name: cicd-deps
+    external: true

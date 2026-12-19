@@ -1,0 +1,1672 @@
+{
+  "product_research_profiles": {
+    "columns": [
+      {
+        "name": "name",
+        "type": "VARCHAR(500)",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "category",
+        "type": "VARCHAR(200)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "target_platform",
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "target_market",
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "pk": false,
+        "default": "RESEARCH",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "data_source",
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "pk": false,
+        "default": "MOCK",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": true,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "org_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "organizations.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "created_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_product_research_profiles_id",
+        "cols": [
+          "id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_product_research_profiles_org_id",
+        "cols": [
+          "org_id"
+        ],
+        "unique": false
+      }
+    ],
+    "ddl": "\nCREATE TABLE product_research_profiles (\n\tname VARCHAR(500) NOT NULL, \n\tcategory VARCHAR(200), \n\ttarget_platform VARCHAR(100), \n\ttarget_market VARCHAR(100), \n\tstatus VARCHAR(50) NOT NULL, \n\tnotes TEXT, \n\tdata_source VARCHAR(50) NOT NULL, \n\tid SERIAL NOT NULL, \n\torg_id INTEGER NOT NULL, \n\tcreated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tupdated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tcreated_by INTEGER, \n\tupdated_by INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(org_id) REFERENCES organizations (id)\n)\n\n"
+  },
+  "product_research_sources": {
+    "columns": [
+      {
+        "name": "profile_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "product_research_profiles.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "source_type",
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "source_name",
+        "type": "VARCHAR(300)",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "reference",
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "fetched_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "confidence",
+        "type": "FLOAT",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "payload",
+        "type": "JSON",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": true,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "org_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "organizations.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "created_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_product_research_sources_org_id",
+        "cols": [
+          "org_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_product_research_sources_profile_id",
+        "cols": [
+          "profile_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_product_research_sources_id",
+        "cols": [
+          "id"
+        ],
+        "unique": false
+      }
+    ],
+    "ddl": "\nCREATE TABLE product_research_sources (\n\tprofile_id INTEGER NOT NULL, \n\tsource_type VARCHAR(50) NOT NULL, \n\tsource_name VARCHAR(300) NOT NULL, \n\treference VARCHAR(500), \n\tfetched_at TIMESTAMP WITH TIME ZONE, \n\tconfidence FLOAT, \n\tpayload JSON, \n\tid SERIAL NOT NULL, \n\torg_id INTEGER NOT NULL, \n\tcreated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tupdated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tcreated_by INTEGER, \n\tupdated_by INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(profile_id) REFERENCES product_research_profiles (id), \n\tFOREIGN KEY(org_id) REFERENCES organizations (id)\n)\n\n"
+  },
+  "product_weekly_facts": {
+    "columns": [
+      {
+        "name": "profile_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "product_research_profiles.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "week_start",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "net_sales_qty",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "0",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "net_revenue",
+        "type": "NUMERIC(18, 2)",
+        "nullable": false,
+        "pk": false,
+        "default": "0.0",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "gross_profit",
+        "type": "NUMERIC(18, 2)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "competition_index",
+        "type": "FLOAT",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "trend_score",
+        "type": "FLOAT",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "currency",
+        "type": "VARCHAR(10)",
+        "nullable": false,
+        "pk": false,
+        "default": "USD",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "data_source",
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "pk": false,
+        "default": "MOCK",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": true,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "org_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "organizations.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "created_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_product_weekly_facts_profile_id",
+        "cols": [
+          "profile_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_product_weekly_facts_id",
+        "cols": [
+          "id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_product_weekly_facts_org_id",
+        "cols": [
+          "org_id"
+        ],
+        "unique": false
+      }
+    ],
+    "ddl": "\nCREATE TABLE product_weekly_facts (\n\tprofile_id INTEGER NOT NULL, \n\tweek_start TIMESTAMP WITH TIME ZONE NOT NULL, \n\tnet_sales_qty INTEGER NOT NULL, \n\tnet_revenue NUMERIC(18, 2) NOT NULL, \n\tgross_profit NUMERIC(18, 2), \n\tcompetition_index FLOAT, \n\ttrend_score FLOAT, \n\tcurrency VARCHAR(10) NOT NULL, \n\tdata_source VARCHAR(50) NOT NULL, \n\tid SERIAL NOT NULL, \n\torg_id INTEGER NOT NULL, \n\tcreated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tupdated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tcreated_by INTEGER, \n\tupdated_by INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(profile_id) REFERENCES product_research_profiles (id), \n\tFOREIGN KEY(org_id) REFERENCES organizations (id)\n)\n\n"
+  },
+  "product_selection_results": {
+    "columns": [
+      {
+        "name": "profile_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "product_research_profiles.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "total_score",
+        "type": "FLOAT",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "score_breakdown",
+        "type": "JSON",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "competition_score",
+        "type": "FLOAT",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "profit_score",
+        "type": "FLOAT",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "trend_score",
+        "type": "FLOAT",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "estimated_cost",
+        "type": "NUMERIC(18, 4)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "estimated_profit",
+        "type": "NUMERIC(18, 2)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "currency",
+        "type": "VARCHAR(10)",
+        "nullable": false,
+        "pk": false,
+        "default": "USD",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "recommendation",
+        "type": "VARCHAR(50)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "has_unknown_cost",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "pk": false,
+        "default": "False",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": true,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "org_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "organizations.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "created_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_product_selection_results_org_id",
+        "cols": [
+          "org_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_product_selection_results_id",
+        "cols": [
+          "id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_product_selection_results_profile_id",
+        "cols": [
+          "profile_id"
+        ],
+        "unique": false
+      }
+    ],
+    "ddl": "\nCREATE TABLE product_selection_results (\n\tprofile_id INTEGER NOT NULL, \n\ttotal_score FLOAT NOT NULL, \n\tscore_breakdown JSON, \n\tcompetition_score FLOAT, \n\tprofit_score FLOAT, \n\ttrend_score FLOAT, \n\testimated_cost NUMERIC(18, 4), \n\testimated_profit NUMERIC(18, 2), \n\tcurrency VARCHAR(10) NOT NULL, \n\trecommendation VARCHAR(50), \n\thas_unknown_cost BOOLEAN NOT NULL, \n\tid SERIAL NOT NULL, \n\torg_id INTEGER NOT NULL, \n\tcreated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tupdated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tcreated_by INTEGER, \n\tupdated_by INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(profile_id) REFERENCES product_research_profiles (id), \n\tFOREIGN KEY(org_id) REFERENCES organizations (id)\n)\n\n"
+  },
+  "product_reviews": {
+    "columns": [
+      {
+        "name": "profile_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "product_research_profiles.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "reviewer_id",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "decision",
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "comment",
+        "type": "TEXT",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": true,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "org_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "organizations.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "created_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_product_reviews_profile_id",
+        "cols": [
+          "profile_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_product_reviews_id",
+        "cols": [
+          "id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_product_reviews_org_id",
+        "cols": [
+          "org_id"
+        ],
+        "unique": false
+      }
+    ],
+    "ddl": "\nCREATE TABLE product_reviews (\n\tprofile_id INTEGER NOT NULL, \n\treviewer_id INTEGER, \n\tdecision VARCHAR(50) NOT NULL, \n\tcomment TEXT, \n\tcreated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tid SERIAL NOT NULL, \n\torg_id INTEGER NOT NULL, \n\tupdated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tcreated_by INTEGER, \n\tupdated_by INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(profile_id) REFERENCES product_research_profiles (id), \n\tFOREIGN KEY(org_id) REFERENCES organizations (id)\n)\n\n"
+  },
+  "product_test_decisions": {
+    "columns": [
+      {
+        "name": "profile_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "product_research_profiles.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "decision",
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "reason",
+        "type": "TEXT",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "decided_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "decided_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": true,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "org_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "organizations.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "created_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_product_test_decisions_org_id",
+        "cols": [
+          "org_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_product_test_decisions_profile_id",
+        "cols": [
+          "profile_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_product_test_decisions_id",
+        "cols": [
+          "id"
+        ],
+        "unique": false
+      }
+    ],
+    "ddl": "\nCREATE TABLE product_test_decisions (\n\tprofile_id INTEGER NOT NULL, \n\tdecision VARCHAR(50) NOT NULL, \n\treason TEXT, \n\tdecided_by INTEGER, \n\tdecided_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tid SERIAL NOT NULL, \n\torg_id INTEGER NOT NULL, \n\tcreated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tupdated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tcreated_by INTEGER, \n\tupdated_by INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(profile_id) REFERENCES product_research_profiles (id), \n\tFOREIGN KEY(org_id) REFERENCES organizations (id)\n)\n\n"
+  },
+  "agent_runs": {
+    "columns": [
+      {
+        "name": "run_no",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "agent_id",
+        "type": "VARCHAR(60)",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "agent_name",
+        "type": "VARCHAR(200)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "action",
+        "type": "VARCHAR(60)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(30)",
+        "nullable": false,
+        "pk": false,
+        "default": "RUNNING",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "graph_version",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "pk": false,
+        "default": "lg1",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "thread_id",
+        "type": "VARCHAR(64)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "input_payload",
+        "type": "JSON",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "output",
+        "type": "JSON",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "error_code",
+        "type": "VARCHAR(60)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "error_message",
+        "type": "TEXT",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "nodes_executed",
+        "type": "JSON",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "path_taken",
+        "type": "JSON",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "requires_approval",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "0",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "approval_ref",
+        "type": "VARCHAR(120)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "duration_ms",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "started_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "finished_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": true,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "org_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "organizations.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "created_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_agent_runs_org_id",
+        "cols": [
+          "org_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_agent_runs_id",
+        "cols": [
+          "id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_agent_runs_org_agent_status",
+        "cols": [
+          "org_id",
+          "agent_id",
+          "status"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_agent_runs_thread_id",
+        "cols": [
+          "thread_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_agent_runs_agent_id",
+        "cols": [
+          "agent_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_agent_runs_status",
+        "cols": [
+          "status"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_agent_runs_run_no",
+        "cols": [
+          "run_no"
+        ],
+        "unique": false
+      }
+    ],
+    "ddl": "\nCREATE TABLE agent_runs (\n\trun_no VARCHAR(64) NOT NULL, \n\tagent_id VARCHAR(60) NOT NULL, \n\tagent_name VARCHAR(200), \n\taction VARCHAR(60), \n\tstatus VARCHAR(30) NOT NULL, \n\tgraph_version VARCHAR(32) NOT NULL, \n\tthread_id VARCHAR(64), \n\tuser_id INTEGER, \n\tinput_payload JSON, \n\toutput JSON, \n\terror_code VARCHAR(60), \n\terror_message TEXT, \n\tnodes_executed JSON, \n\tpath_taken JSON, \n\trequires_approval INTEGER NOT NULL, \n\tapproval_ref VARCHAR(120), \n\tduration_ms INTEGER, \n\tstarted_at TIMESTAMP WITH TIME ZONE, \n\tfinished_at TIMESTAMP WITH TIME ZONE, \n\tid SERIAL NOT NULL, \n\torg_id INTEGER NOT NULL, \n\tcreated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tupdated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tcreated_by INTEGER, \n\tupdated_by INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(org_id) REFERENCES organizations (id)\n)\n\n"
+  },
+  "agent_messages": {
+    "columns": [
+      {
+        "name": "run_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "agent_runs.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "role",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "content",
+        "type": "TEXT",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "node",
+        "type": "VARCHAR(120)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "step",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "0",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "payload",
+        "type": "JSON",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "token_estimate",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "0",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": true,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "org_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "organizations.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "created_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_agent_messages_id",
+        "cols": [
+          "id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_agent_messages_org_id",
+        "cols": [
+          "org_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_agent_messages_run_id",
+        "cols": [
+          "run_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_agent_messages_run_step",
+        "cols": [
+          "run_id",
+          "step"
+        ],
+        "unique": false
+      }
+    ],
+    "ddl": "\nCREATE TABLE agent_messages (\n\trun_id INTEGER NOT NULL, \n\trole VARCHAR(20) NOT NULL, \n\tcontent TEXT NOT NULL, \n\tnode VARCHAR(120), \n\tstep INTEGER NOT NULL, \n\tpayload JSON, \n\ttoken_estimate INTEGER NOT NULL, \n\tid SERIAL NOT NULL, \n\torg_id INTEGER NOT NULL, \n\tcreated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tupdated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tcreated_by INTEGER, \n\tupdated_by INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(run_id) REFERENCES agent_runs (id), \n\tFOREIGN KEY(org_id) REFERENCES organizations (id)\n)\n\n"
+  },
+  "skill_executions": {
+    "columns": [
+      {
+        "name": "run_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "agent_runs.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "skill_id",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "skill_name",
+        "type": "VARCHAR(200)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "node_name",
+        "type": "VARCHAR(120)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "step",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "0",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(30)",
+        "nullable": false,
+        "pk": false,
+        "default": "SUCCESS",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "params",
+        "type": "JSON",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "result",
+        "type": "JSON",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "result_summary",
+        "type": "VARCHAR(600)",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "error_message",
+        "type": "TEXT",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "duration_ms",
+        "type": "FLOAT",
+        "nullable": false,
+        "pk": false,
+        "default": "0.0",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": true,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "org_id",
+        "type": "INTEGER",
+        "nullable": false,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [
+          "organizations.id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "pk": false,
+        "default": "Python callable",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "created_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      },
+      {
+        "name": "updated_by",
+        "type": "INTEGER",
+        "nullable": true,
+        "pk": false,
+        "default": "无",
+        "server_default": "无",
+        "fk": [],
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_skill_executions_skill_id",
+        "cols": [
+          "skill_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_skill_executions_run_id",
+        "cols": [
+          "run_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_skill_executions_org_id",
+        "cols": [
+          "org_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_skill_executions_org_skill",
+        "cols": [
+          "org_id",
+          "skill_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_skill_executions_id",
+        "cols": [
+          "id"
+        ],
+        "unique": false
+      }
+    ],
+    "ddl": "\nCREATE TABLE skill_executions (\n\trun_id INTEGER NOT NULL, \n\tskill_id VARCHAR(100) NOT NULL, \n\tskill_name VARCHAR(200), \n\tnode_name VARCHAR(120), \n\tstep INTEGER NOT NULL, \n\tstatus VARCHAR(30) NOT NULL, \n\tparams JSON, \n\tresult JSON, \n\tresult_summary VARCHAR(600), \n\terror_message TEXT, \n\tduration_ms FLOAT NOT NULL, \n\tid SERIAL NOT NULL, \n\torg_id INTEGER NOT NULL, \n\tcreated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tupdated_at TIMESTAMP WITH TIME ZONE NOT NULL, \n\tcreated_by INTEGER, \n\tupdated_by INTEGER, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(run_id) REFERENCES agent_runs (id), \n\tFOREIGN KEY(org_id) REFERENCES organizations (id)\n)\n\n"
+  }
+}

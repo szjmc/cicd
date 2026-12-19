@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrossBorder AI Hub · 产品原型图 v1.0</title>
+<style>
+  :root{
+    --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#e2e8f0; --line2:#cbd5e1;
+    --bg:#f4f5fa; --card:#ffffff; --accent:#4f46e5; --accent-soft:#eef2ff;
+    --ok:#0f766e; --ok-soft:#ecfdf5; --warn:#b45309; --warn-soft:#fffbeb;
+    --danger:#b91c1c; --danger-soft:#fef2f2; --nav:#111827; --nav2:#1f2937;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+  }
+  /* ---------------- 顶部说明 ---------------- */
+  .doc-head{padding:22px 26px 14px;border-bottom:1px solid var(--line);background:#fff}
+  .doc-head h1{margin:0;font-size:19px;letter-spacing:.2px}
+  .doc-head .sub{margin-top:6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .doc-head .chips{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:#3730a3;border:1px solid #e0e7ff}
+  .chip.gray{background:#f8fafc;color:var(--muted);border-color:var(--line)}
+  .chip.warn{background:var(--warn-soft);color:var(--warn);border-color:#fde68a}
+
+  /* ---------------- 布局 ---------------- */
+  .shell{display:grid;grid-template-columns:222px minmax(0,1fr);gap:0;min-height:calc(100vh - 96px)}
+  .nav{background:var(--nav);color:#cbd5e1;padding:14px 10px 30px;overflow:auto;max-height:calc(100vh - 96px)}
+  .nav .brand{display:flex;align-items:center;gap:9px;padding:6px 8px 14px;color:#f8fafc;font-weight:600;font-size:13px}
+  .nav .brand .logo{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#6366f1,#22d3ee)}
+  .nav .grp{margin:12px 8px 5px;font-size:10.5px;letter-spacing:.12em;color:#7c8798;text-transform:uppercase}
+  .nav button{
+    display:block;width:100%;text-align:left;background:transparent;border:0;color:#cbd5e1;
+    font:inherit;font-size:12.5px;padding:7px 10px;border-radius:7px;cursor:pointer
+  }
+  .nav button:hover{background:var(--nav2);color:#fff}
+  .nav button.on{background:#312e81;color:#fff;box-shadow:inset 2px 0 0 #818cf8}
+  .nav button .n{display:inline-block;width:20px;margin-right:3px;color:#7c8798;font-variant-numeric:tabular-nums}
+
+  .stage{padding:18px 20px 40px;overflow:auto;max-height:calc(100vh - 96px)}
+  .stage-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .stage-bar .t{font-size:14px;font-weight:600}
+  .stage-bar .d{font-size:12px;color:var(--muted)}
+  .stage-bar .sp{flex:1}
+  .toggle{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink2);cursor:pointer;
+    background:#fff;border:1px solid var(--line);padding:6px 11px;border-radius:8px;user-select:none}
+  .toggle input{accent-color:var(--accent)}
+  .hint{font-size:11.5px;color:var(--muted)}
+
+  /* ---------------- 设备框 ---------------- */
+  .frame{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 10px 30px -18px rgba(15,23,42,.35);display:grid;grid-template-columns:180px minmax(0,1fr);min-height:610px}
+  .aframe-side{background:#fbfcfe;border-right:1px solid var(--line);padding:12px 10px;font-size:11.5px;color:var(--ink2)}
+  .aframe-side .g{font-size:10px;letter-spacing:.1em;color:var(--muted);margin:12px 6px 4px;text-transform:uppercase}
+  .aframe-side .it{padding:5px 7px;border-radius:6px;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aframe-side .it.on{background:var(--accent-soft);color:#3730a3;font-weight:600}
+  .aframe-main{display:flex;flex-direction:column;min-width:0}
+  .aframe-top{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);background:#fff}
+  .aframe-top .crumb{font-size:12px;color:var(--muted)}
+  .aframe-top .crumb b{color:var(--ink)}
+  .aframe-top .sp{flex:1}
+  .pill{font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:#fff}
+  .pill.mock{border-color:#fcd34d;color:#92400e;background:#fffbeb}
+  .avatar{width:22px;height:22px;border-radius:50%;background:#e0e7ff;color:#3730a3;font-size:10.5px;
+    display:grid;place-items:center;font-weight:600}
+  .aframe-body{padding:16px 18px 26px;position:relative;overflow:auto}
+
+  /* ---------------- 原型元素 ---------------- */
+  .ph-title{font-size:15px;font-weight:650;margin:0 0 3px}
+  .ph-desc{font-size:11.5px;color:var(--muted);margin:0 0 12px}
+  .notice{display:flex;gap:8px;align-items:flex-start;background:var(--warn-soft);border:1px solid #fde68a;
+    color:#92400e;border-radius:9px;padding:8px 11px;font-size:11.5px;margin-bottom:12px}
+  .notice.info{background:#f0f9ff;border-color:#bae6fd;color:#075985}
+  .notice.ok{background:var(--ok-soft);border-color:#a7f3d0;color:#065f46}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .card{border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:#fff;min-width:0}
+  .card .k{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+  .card .v{font-size:20px;font-weight:680;margin-top:4px;font-variant-numeric:tabular-nums}
+  .card .d{font-size:10.5px;color:var(--muted);margin-top:3px}
+  .up{color:var(--ok)} .down{color:var(--danger)}
+  .field{margin-bottom:9px}
+  .field label{display:block;font-size:11px;color:var(--ink2);margin-bottom:3px}
+  .input{border:1px solid var(--line2);border-radius:7px;background:#fff;height:30px;display:flex;align-items:center;
+    padding:0 9px;font-size:11.5px;color:var(--muted);justify-content:space-between}
+  .input.sm{height:26px;font-size:11px}
+  .btn{display:inline-flex;align-items:center;gap:6px;border-radius:7px;font-size:11.5px;padding:6px 12px;
+    border:1px solid var(--line2);background:#fff;color:var(--ink2);cursor:default}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.ghost{border-style:dashed;color:var(--muted)}
+  .btn.danger{background:#fff;border-color:#fecaca;color:var(--danger)}
+  .btn.disabled{opacity:.55}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  th{text-align:left;font-weight:600;color:var(--muted);font-size:10.5px;letter-spacing:.03em;
+    padding:7px 8px;border-bottom:1px solid var(--line);background:#fbfcfe;white-space:nowrap}
+  td{padding:7px 8px;border-bottom:1px solid #f1f5f9;color:var(--ink2);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:10px;padding:1.5px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:#fff}
+  .tag.ok{background:var(--ok-soft);border-color:#a7f3d0;color:#065f46}
+  .tag.warn{background:var(--warn-soft);border-color:#fde68a;color:#92400e}
+  .tag.bad{background:var(--danger-soft);border-color:#fecaca;color:#991b1b}
+  .tag.info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+  .tag.mock{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+  .chart{position:relative;border:1px dashed var(--line2);border-radius:9px;background:
+    repeating-linear-gradient(0deg,#fbfcfe,#fbfcfe 23px,#f1f5f9 24px);height:150px;overflow:hidden}
+  .chart .cap{position:absolute;left:10px;top:8px;font-size:10.5px;color:var(--muted)}
+  .chart svg{position:absolute;inset:0;width:100%;height:100%}
+  .bars{display:flex;align-items:flex-end;gap:14px;height:120px;padding:8px 4px 0}
+  .bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
+  .bars .b i{display:block;width:100%;background:#c7d2fe;border-radius:4px 4px 0 0}
+  .bars .b span{font-size:10px;color:var(--muted)}
+  .steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .steps .s{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .steps .s b{width:18px;height:18px;border-radius:50%;background:#e2e8f0;color:var(--muted);display:grid;
+    place-items:center;font-size:10px;font-weight:600}
+  .steps .s.on{color:var(--accent)}
+  .steps .s.on b{background:var(--accent);color:#fff}
+  .steps .sep{width:22px;height:1px;background:var(--line2)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:11.5px}
+  .kv .k{color:var(--muted)}
+  .kv .v{color:var(--ink2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+  .timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:12px}
+  .timeline .t{position:relative;padding-bottom:11px}
+  .timeline .t:before{content:"";position:absolute;left:-18px;top:3px;width:8px;height:8px;border-radius:50%;
+    background:#fff;border:2px solid var(--accent)}
+  .timeline .t .h{font-size:11.5px;font-weight:600}
+  .timeline .t .m{font-size:10.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px}
+  pre{margin:0;background:#0b1220;color:#c9d4e5;border-radius:9px;padding:11px 12px;font-size:10.5px;
+    line-height:1.65;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  pre .g{color:#6ee7b7} pre .y{color:#fcd34d} pre .c{color:#7c8798}
+  .split{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px}
+  .split3{display:grid;grid-template-columns:188px minmax(0,1fr) 252px;gap:10px}
+  .list{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .list .li{padding:8px 10px;border-bottom:1px solid #f1f5f9;font-size:11.5px;color:var(--ink2)}
+  .list .li:last-child{border-bottom:0}
+  .list .li.on{background:var(--accent-soft);color:#3730a3}
+  .list .li .s{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+  .bubble{max-width:78%;padding:8px 11px;border-radius:10px;font-size:11.5px;line-height:1.6;margin-bottom:8px}
+  .bubble.buyer{background:#f1f5f9;color:var(--ink2);border-top-left-radius:3px}
+  .bubble.ai{background:var(--accent-soft);color:#312e81;border-top-right-radius:3px;margin-left:auto}
+  .bubble .meta{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+
+  /* 批注 */
+  .pin{position:absolute;width:19px;height:19px;border-radius:50%;background:#f59e0b;color:#452a03;
+    font-size:11px;font-weight:700;display:none;place-items:center;box-shadow:0 0 0 3px rgba(245,158,11,.22);
+    z-index:9;cursor:default}
+  .annot-on .pin{display:grid}
+  .anno-list{margin-top:12px;border:1px solid #fde68a;background:#fffdf5;border-radius:11px;padding:12px 14px;display:none}
+  .annot-on .anno-list{display:block}
+  .anno-list h4{margin:0 0 8px;font-size:12px;color:#92400e}
+  .anno-list ol{margin:0;padding-left:18px;font-size:11.5px;color:var(--ink2);line-height:1.85}
+
+  .flowwrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr}
+    .nav{max-height:none;display:flex;flex-wrap:wrap;gap:2px;align-items:flex-start}
+    .nav .brand,.nav .grp{width:100%}
+    .nav button{width:auto}
+    .frame{grid-template-columns:1fr}
+    .aframe-side{display:none}
+    .split,.split3,.grid4,.grid3{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-head">
+  <h1>CrossBorder AI Hub · 产品原型图 <span style="font-size:12px;color:var(--muted);font-weight:400">v1.0 / 2026-11-17</span></h1>
+  <div class="sub">
+    线框原型（Wireframe），用于确认<strong>信息架构、字段与流程</strong>，不是视觉稿。左侧切换 15 个屏幕 + 1 张业务全景流程图；
+    勾选「显示批注」可看到与 <code>02-产品需求文档-PRD.md</code> 对应的要点编号。
+  </div>
+  <div class="chips">
+    <span class="chip">7 个 Agent · 26 个 Skill</span>
+    <span class="chip gray">48 个页面</span>
+    <span class="chip gray">169 条接口</span>
+    <span class="chip gray">86 张数据表</span>
+    <span class="chip warn">MOCK 能力在页面顶部固定提示</span>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="nav" id="nav">
+    <div class="brand"><span class="logo"></span> CrossBorder AI Hub</div>
+    <div class="grp">总览</div>
+    <button data-go="flow" class="on"><span class="n">0</span>业务全景流程</button>
+    <button data-go="login"><span class="n">1</span>登录</button>
+    <button data-go="overview"><span class="n">2</span>经营总览</button>
+    <div class="grp">M1 · M3</div>
+    <button data-go="cs-console"><span class="n">3</span>客服工作台</button>
+    <button data-go="bi-ask"><span class="n">4</span>智能问数</button>
+    <div class="grp">M2 · M4</div>
+    <button data-go="dashboard"><span class="n">5</span>驾驶舱设计器</button>
+    <button data-go="selection"><span class="n">6</span>选品分析</button>
+    <div class="grp">M5 销量预测</div>
+    <button data-go="forecast"><span class="n">7</span>预测工作台</button>
+    <button data-go="backtest"><span class="n">8</span>回测与多模型对比</button>
+    <div class="grp">M6 智能补货</div>
+    <button data-go="repl-overview"><span class="n">9</span>补货总览</button>
+    <button data-go="repl-new"><span class="n">10</span>发起补货（试算）</button>
+    <button data-go="planner"><span class="n">11</span>智能补货引擎</button>
+    <button data-go="approval"><span class="n">12</span>审批中心</button>
+    <button data-go="fulfillment"><span class="n">13</span>采购履约</button>
+    <div class="grp">M7 · 系统</div>
+    <button data-go="content"><span class="n">14</span>内容创作</button>
+    <button data-go="status"><span class="n">15</span>服务状态</button>
+  </nav>
+
+  <div class="stage">
+    <div class="stage-bar">
+      <div>
+        <div class="t" id="scrTitle">业务全景流程</div>
+        <div class="d" id="scrDesc">订单 → 日销量 → 预测 → 补货 → 审批 → PO → 库存回写 的完整数据流，以及两侧旁路能力</div>
+      </div>
+      <div class="sp"></div>
+      <label class="toggle"><input type="checkbox" id="annoToggle"> 显示批注</label>
+      <span class="hint">← / → 键可翻屏</span>
+    </div>
+
+    <div id="viewport"></div>
+    <div class="anno-list" id="annoList"><h4>本屏要点（对应 PRD 条目）</h4><ol id="annoItems"></ol></div>
+  </div>
+</div>
+
+<!-- ================= 屏幕定义 ================= -->
+<template id="screens">
+
+  <!-- 0 业务全景 -->
+  <section data-id="flow" data-title="业务全景流程" data-crumb="总览 / 业务全景"
+           data-desc="订单 → 日销量 → 预测 → 补货 → 审批 → PO → 库存回写 的完整数据流，以及两侧旁路能力"
+           data-annos="每一步都有落库产物与可回查的中间量|预测必须基于真实日销量（sku_daily_sales），数据质量分 6 类标记|SMART 补货必须引用成功的预测任务，否则 409|审批人 ≠ 提交人，否则 403|进入 PO / 发货两个节点必须有对象存储凭证|PO 生成即回写在途库存并留库存流水|每阶段写快照 input_hash，可 verify-reproducible 重算比对|旁路能力（客服 RAG / 内容创作）同样遵守“事实优先 + 人工闸门”">
+    <div class="flowwrap">
+      <svg viewBox="0 0 1080 470" width="100%" height="470" role="img" aria-label="业务全景流程">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"></path>
+          </marker>
+          <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#6366f1"></path>
+          </marker>
+        </defs>
+        <!-- 泳道 -->
+        <rect x="14" y="14" width="1052" height="112" rx="10" fill="#f8fafc" stroke="#eef2f7"></rect>
+        <text x="26" y="34" font-size="11" fill="#64748b">数据层（真实落库）</text>
+        <rect x="14" y="140" width="1052" height="128" rx="10" fill="#fdfdff" stroke="#eef2f7"></rect>
+        <text x="26" y="160" font-size="11" fill="#64748b">决策层（算法 + 中间量）</text>
+        <rect x="14" y="282" width="1052" height="122" rx="10" fill="#fffdf6" stroke="#f5f0df"></rect>
+        <text x="26" y="302" font-size="11" fill="#92400e">执行层（人工闸门 + 凭证）</text>
+        <rect x="14" y="418" width="1052" height="40" rx="10" fill="#f1f5f9" stroke="#eef2f7"></rect>
+        <text x="26" y="443" font-size="11" fill="#475569">公共底座：多组织隔离 · RBAC · 审计 · 任务中心 · 对象存储 · Outbox worker · 探针（/health · /ready）</text>
+
+        <!-- 数据层节点 -->
+        <g font-size="11.5">
+          <rect x="46" y="52" width="150" height="58" rx="9" fill="#fff" stroke="#c7d2fe"></rect>
+          <text x="121" y="76" text-anchor="middle" fill="#3730a3" font-weight="600">多平台订单</text>
+          <text x="121" y="94" text-anchor="middle" fill="#64748b" font-size="10.5">Amazon / Shopee / TikTok</text>
+
+          <rect x="248" y="52" width="160" height="58" rx="9" fill="#fff" stroke="#c7d2fe"></rect>
+          <text x="328" y="76" text-anchor="middle" fill="#3730a3" font-weight="600">订单同步（幂等）</text>
+          <text x="328" y="94" text-anchor="middle" fill="#64748b" font-size="10.5">order_sync_logs</text>
+
+          <rect x="460" y="52" width="170" height="58" rx="9" fill="#fff" stroke="#c7d2fe"></rect>
+          <text x="545" y="76" text-anchor="middle" fill="#3730a3" font-weight="600">日销量聚合</text>
+          <text x="545" y="94" text-anchor="middle" fill="#64748b" font-size="10.5">sku_daily_sales + 质量标记</text>
+
+          <rect x="682" y="52" width="150" height="58" rx="9" fill="#fff" stroke="#c7d2fe"></rect>
+          <text x="757" y="76" text-anchor="middle" fill="#3730a3" font-weight="600">库存 / 在途</text>
+          <text x="757" y="94" text-anchor="middle" fill="#64748b" font-size="10.5">inventory_positions</text>
+
+          <rect x="884" y="52" width="150" height="58" rx="9" fill="#fff" stroke="#c7d2fe"></rect>
+          <text x="959" y="76" text-anchor="middle" fill="#3730a3" font-weight="600">对象存储</text>
+          <text x="959" y="94" text-anchor="middle" fill="#64748b" font-size="10.5">凭证 / 素材 / 原文</text>
+        </g>
+
+        <!-- 决策层节点 -->
+        <g font-size="11.5">
+          <rect x="248" y="176" width="160" height="66" rx="9" fill="#fff" stroke="#a5b4fc"></rect>
+          <text x="328" y="200" text-anchor="middle" fill="#4338ca" font-weight="600">销量预测</text>
+          <text x="328" y="217" text-anchor="middle" fill="#64748b" font-size="10.5">预处理→分类→路由→区间</text>
+          <text x="328" y="232" text-anchor="middle" fill="#94a3b8" font-size="10">异步任务 · 可回测</text>
+
+          <rect x="460" y="176" width="170" height="66" rx="9" fill="#fff" stroke="#a5b4fc"></rect>
+          <text x="545" y="200" text-anchor="middle" fill="#4338ca" font-weight="600">补货试算</text>
+          <text x="545" y="217" text-anchor="middle" fill="#64748b" font-size="10.5">IP / SS / ROP / S / Q</text>
+          <text x="545" y="232" text-anchor="middle" fill="#94a3b8" font-size="10">7 类约束按序收敛</text>
+
+          <rect x="682" y="176" width="150" height="66" rx="9" fill="#fff" stroke="#a5b4fc"></rect>
+          <text x="757" y="200" text-anchor="middle" fill="#4338ca" font-weight="600">审批</text>
+          <text x="757" y="217" text-anchor="middle" fill="#64748b" font-size="10.5">提交人 ≠ 审批人</text>
+          <text x="757" y="232" text-anchor="middle" fill="#94a3b8" font-size="10">403 SEGREGATION_OF_DUTY</text>
+
+          <rect x="46" y="176" width="150" height="66" rx="9" fill="#fff" stroke="#a5b4fc"></rect>
+          <text x="121" y="200" text-anchor="middle" fill="#4338ca" font-weight="600">智能问数 / BI</text>
+          <text x="121" y="217" text-anchor="middle" fill="#64748b" font-size="10.5">自然语言 → 受控 SQL</text>
+          <text x="121" y="232" text-anchor="middle" fill="#94a3b8" font-size="10">自动注入 org_id</text>
+        </g>
+
+        <!-- 执行层节点 -->
+        <g font-size="11.5">
+          <rect x="682" y="316" width="150" height="68" rx="9" fill="#fff" stroke="#fcd34d"></rect>
+          <text x="757" y="340" text-anchor="middle" fill="#92400e" font-weight="600">生成 PO</text>
+          <text x="757" y="357" text-anchor="middle" fill="#92400e" font-size="10.5">凭证必填</text>
+          <text x="757" y="372" text-anchor="middle" fill="#b45309" font-size="10">in_transit += Q</text>
+
+          <rect x="884" y="316" width="150" height="68" rx="9" fill="#fff" stroke="#fcd34d"></rect>
+          <text x="959" y="340" text-anchor="middle" fill="#92400e" font-weight="600">验货 → 发货</text>
+          <text x="959" y="357" text-anchor="middle" fill="#92400e" font-size="10.5">发货凭证 + 运单号</text>
+          <text x="959" y="372" text-anchor="middle" fill="#b45309" font-size="10">每阶段快照 + hash</text>
+
+          <rect x="460" y="316" width="170" height="68" rx="9" fill="#fff" stroke="#fcd34d"></rect>
+          <text x="545" y="340" text-anchor="middle" fill="#92400e" font-weight="600">可复现校验</text>
+          <text x="545" y="357" text-anchor="middle" fill="#92400e" font-size="10.5">verify-reproducible</text>
+          <text x="545" y="372" text-anchor="middle" fill="#b45309" font-size="10">identical = true/false</text>
+
+          <rect x="46" y="316" width="150" height="68" rx="9" fill="#fff" stroke="#fcd34d"></rect>
+          <text x="121" y="340" text-anchor="middle" fill="#92400e" font-weight="600">客服</text>
+          <text x="121" y="357" text-anchor="middle" fill="#92400e" font-size="10.5">草稿 → 人工确认发送</text>
+          <text x="121" y="372" text-anchor="middle" fill="#b45309" font-size="10">事实回查 fact_check</text>
+
+          <rect x="248" y="316" width="160" height="68" rx="9" fill="#fff" stroke="#fcd34d"></rect>
+          <text x="328" y="340" text-anchor="middle" fill="#92400e" font-weight="600">内容创作</text>
+          <text x="328" y="357" text-anchor="middle" fill="#92400e" font-size="10.5">Listing / 卖点 / 图片</text>
+          <text x="328" y="372" text-anchor="middle" fill="#b45309" font-size="10">合规 + 人工审核</text>
+        </g>
+
+        <!-- 连线 -->
+        <g stroke="#94a3b8" fill="none" stroke-width="1.3" marker-end="url(#ar)">
+          <path d="M196,81 L242,81"></path>
+          <path d="M408,81 L454,81"></path>
+          <path d="M630,81 L676,81" stroke-dasharray="4 3"></path>
+          <path d="M832,81 L878,81" stroke-dasharray="4 3"></path>
+          <path d="M545,110 L545,170" marker-end="url(#ar2)" stroke="#6366f1"></path>
+          <path d="M475,110 L350,170" marker-end="url(#ar2)" stroke="#6366f1"></path>
+          <path d="M545,242 L702,330" marker-end="url(#ar2)" stroke="#6366f1"></path>
+          <path d="M702,196 L640,196" stroke-dasharray="4 3"></path>
+          <path d="M832,200 L872,200" stroke-dasharray="4 3"></path>
+          <path d="M832,342 L878,342"></path>
+          <path d="M884,340 L634,352" stroke-dasharray="4 3"></path>
+          <path d="M757,384 L757,412" stroke="#f59e0b"></path>
+          <path d="M121,242 L121,310" stroke-dasharray="4 3"></path>
+          <path d="M328,242 L328,310" stroke-dasharray="4 3"></path>
+        </g>
+        <text x="757" y="428" font-size="10" fill="#b45309" text-anchor="middle">库存回写 → 下一轮预测与试算</text>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#c7d2fe"></i>数据层（真实落库）</span>
+        <span><i style="background:#a5b4fc"></i>决策层（算法 + 中间量）</span>
+        <span><i style="background:#fcd34d"></i>执行层（人工闸门 + 凭证）</span>
+        <span><i style="background:#f1f5f9;border:1px solid #cbd5e1"></i>公共底座</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 登录 -->
+  <section data-id="login" data-title="登录" data-crumb="认证 / 登录" data-desc="账号密码登录；错误区分“凭证错误 / 账号停用”；演示账号一键填充"
+           data-annos="登录失败区分「账号或密码错误」与「账号已停用」，不暴露账号是否存在|密码 ≥8 位且含字母数字，改密后旧 token 失效|演示账号清单：admin / orgadmin / operator / cs_agent / analyst / purchaser / viewer|登录成功后写入审计与 last_login_at，并回跳原地址">
+    <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center">
+      <div style="padding:10px 6px">
+        <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#22d3ee);margin-bottom:14px"></div>
+        <div style="font-size:20px;font-weight:680;letter-spacing:.2px">CrossBorder AI Hub</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.8">
+          AI 跨境电商中枢平台<br>7 个 Agent · 统一权限 / 多组织 / 审计 / 任务中心
+        </div>
+        <div class="row" style="margin-top:16px">
+          <span class="tag info">多组织隔离</span><span class="tag info">职责分离</span>
+          <span class="tag info">可复现快照</span><span class="tag mock">MOCK 显式标注</span>
+        </div>
+      </div>
+      <div class="card" style="padding:18px">
+        <div style="font-size:13.5px;font-weight:650;margin-bottom:12px">登录</div>
+        <div class="field"><label>用户名</label><div class="input">admin</div></div>
+        <div class="field"><label>密码</label><div class="input">••••••••••</div></div>
+        <div class="field"><label>组织（可选）</label><div class="input">示例跨境电商有限公司 <span>▾</span></div></div>
+        <button class="btn primary" style="width:100%;justify-content:center;height:32px">登录</button>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:var(--muted)">
+          <span>忘记密码请联系管理员</span><span style="color:var(--accent)">演示账号 ▾</span>
+        </div>
+        <div class="notice" style="margin:12px 0 0">
+          <span>i</span><span>演示数据：8 商品 / 16 SKU / 千级订单，均由 MOCK 平台生成，记录带 <code>data_source=MOCK</code>。</span>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:150px;left:calc(50% + 40px)">1</span>
+    <span class="pin" style="top:262px;left:calc(50% + 120px)">2</span>
+    <span class="pin" style="top:402px;left:calc(50% + 60px)">3</span>
+  </section>
+
+  <!-- 2 经营总览 -->
+  <section data-id="overview" data-title="经营总览" data-crumb="工作台 / 经营总览" data-desc="一屏看清：核心指标、趋势、平台结构、待办与数据质量"
+           data-annos="指标口径入库可查：销售额按币种分别统计，禁止跨币种相加|毛利在成本未知时不输出利润率，标 has_unknown_cost|数据质量 6 类标记（OK/TRUE_ZERO/PRE_LAUNCH/STOCKOUT/COLLECT_FAIL/MISSING）|待办只显示「需要我处理的」：待审批、失败任务、死信|页面顶部固定 MOCK 提示条，不允许只写在文档里|低库存 SKU 口径：on_hand − committed < safety_stock">
+    <div class="notice"><span>i</span><span>当前数据源为 <b>MOCK</b> 平台数据（data_source=MOCK），指标用于演示口径，不作为经营决策依据。</span></div>
+    <div class="grid4" style="margin-bottom:12px">
+      <div class="card"><div class="k">销售额（近 30 天 · CNY）</div><div class="v">¥ 1,284,360</div><div class="d"><span class="up">▲ 12.4%</span> 环比</div></div>
+      <div class="card"><div class="k">订单数</div><div class="v">4,812</div><div class="d"><span class="up">▲ 6.1%</span> 环比</div></div>
+      <div class="card"><div class="k">销量（件）</div><div class="v">9,340</div><div class="d"><span class="down">▼ 1.8%</span> 环比</div></div>
+      <div class="card"><div class="k">库存不足 SKU</div><div class="v" style="color:var(--warn)">7</div><div class="d">on_hand − committed &lt; 安全库存</div></div>
+    </div>
+    <div class="split" style="margin-bottom:12px">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-size:12px;font-weight:600">销售趋势与预测</div>
+          <div class="row"><span class="tag">近 60 天</span><span class="tag info">含预测区间</span></div>
+        </div>
+        <div class="chart">
+          <div class="cap">实际销量（灰） · 预测（蓝带 = 80% 区间）</div>
+          <svg viewBox="0 0 600 150" preserveAspectRatio="none">
+            <polyline points="0,110 60,102 120,96 180,104 240,88 300,80 360,72 420,66" fill="none" stroke="#94a3b8" stroke-width="2"></polyline>
+            <polyline points="420,66 480,60 540,52 600,46" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 4"></polyline>
+            <polygon points="420,66 480,52 540,42 600,34 600,58 540,62 480,68" fill="#c7d2fe" opacity=".55"></polygon>
+          </svg>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px">平台结构（销售额占比）</div>
+        <div class="bars">
+          <div class="b"><i style="height:78%"></i><span>Amazon 48%</span></div>
+          <div class="b"><i style="height:56%"></i><span>Shopee 32%</span></div>
+          <div class="b"><i style="height:32%"></i><span>TikTok 20%</span></div>
+        </div>
+        <div class="hint" style="margin-top:6px">按币种分行统计，不做汇率折算（无实时汇率源）</div>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px">待我处理</div>
+        <div class="list">
+          <div class="li on">补货单待审批 <b>3</b><span class="s">RB-20261117-0001 · ¥ 42,800 · 提交人 operator</span></div>
+          <div class="li">预测任务运行中 <b>1</b><span class="s">task #128 · 12 个 SKU · 已用时 41s</span></div>
+          <div class="li">死信事件 <b>0</b><span class="s">outbox_dead_letters · 最近 7 天</span></div>
+          <div class="li">内容待合规审核 <b>2</b><span class="s">CT-20261117-0011 / 0014</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px">数据质量（sku_daily_sales）</div>
+        <div class="row" style="gap:6px">
+          <span class="tag ok">OK 1,644</span><span class="tag">TRUE_ZERO 2,668</span>
+          <span class="tag info">PRE_LAUNCH 6</span><span class="tag warn">STOCKOUT 2</span>
+          <span class="tag">COLLECT_FAIL 0</span><span class="tag">MISSING 0</span>
+        </div>
+        <div class="hint" style="margin-top:9px;line-height:1.8">
+          <b>TRUE_ZERO</b>：当日确实零销量（新品/断货可解释）<br>
+          <b>STOCKOUT</b>：缺货导致的零销量，<b>不计入</b>需求基线<br>
+          <b>MISSING/COLLECT_FAIL</b>：采集缺失，预测前会拦截或告警
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:98px;left:250px">1</span>
+    <span class="pin" style="top:44px;left:974px">5</span>
+    <span class="pin" style="top:196px;left:602px">2</span>
+    <span class="pin" style="top:370px;left:610px">4</span>
+    <span class="pin" style="top:370px;left:996px">3</span>
+  </section>
+
+  <!-- 3 客服工作台 -->
+  <section data-id="cs-console" data-title="客服工作台" data-crumb="M1 智能客服 / 客服工作台" data-desc="三栏：会话列表｜消息流（含翻译）｜事实面板（订单/SKU/知识命中/AI 草稿）"
+           data-annos="AI 草稿不会自动发送，必须人工点发送（PENDING_CONFIRM → SENT）|回答中出现的订单号/SKU 必须回查数据库，mismatches 非空时标黄提示人工核实|发送状态无法确认时记 UNKNOWN，不伪造「已送达」|未命中知识时明确提示「未检索到依据」，允许人工撰写|LLM 未配置时接口返回 503 LLM_NOT_CONFIGURED，页面提示去配置或切 mock">
+    <div class="split3" style="min-height:430px">
+      <div>
+        <div class="input sm" style="margin-bottom:8px">搜索买家 / 订单号 <span>⌕</span></div>
+        <div class="list">
+          <div class="li on">Maria S. · Amazon · US<span class="s">「我的订单还没到…」· 2 分钟前</span></div>
+          <div class="li">Tanaka · Shopee · JP<span class="s">「色違いはありますか」· 14 分钟前</span></div>
+          <div class="li">Léa · TikTok · FR<span class="s">退款进度咨询 · 1 小时前</span></div>
+          <div class="li">Chen · Amazon · DE<span class="s">发票请求 · 3 小时前</span></div>
+        </div>
+        <div class="hint" style="margin-top:8px">未读 4 · 超时风险 1</div>
+      </div>
+      <div style="display:flex;flex-direction:column;min-width:0">
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Maria S. · Amazon US · 订单 MOCK-20261117-1-3-3</div>
+        <div class="bubble buyer">Hi, my order still hasn't arrived. It's been 9 days since I ordered. <span class="meta">买家原文 · 自动翻译：我的订单还没到，已经下单 9 天了</span></div>
+        <div class="bubble ai">Hi Maria, sorry for the wait. Your order MOCK-20261117-1-3-3 shipped on Nov 14 and is in transit with tracking. <span class="meta">AI 草稿 · 意图：物流查询 · 事实核验：订单已回查 ✓ 状态 SHIPPED ✓</span></div>
+        <div class="notice ok" style="margin:4px 0 8px"><span>✓</span><span>fact_check：订单号 1 项、SKU 1 项均命中数据库（source=POSTGRES_BUSINESS_FACTS）</span></div>
+        <div style="margin-top:auto">
+          <div class="input" style="height:52px;align-items:flex-start;padding-top:7px">输入回复，或点「生成草稿」…</div>
+          <div class="row" style="margin-top:8px">
+            <button class="btn">生成草稿</button><button class="btn">翻译</button>
+            <button class="btn ghost">插入订单信息</button>
+            <div style="flex:1"></div>
+            <button class="btn primary">发送（需 cs:message:send）</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:10px">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">订单事实</div>
+          <div class="kv">
+            <span class="k">订单号</span><span class="v mono">MOCK-20261117-1-3-3</span>
+            <span class="k">状态</span><span class="v"><span class="tag ok">SHIPPED</span></span>
+            <span class="k">金额</span><span class="v">$ 39.90</span>
+            <span class="k">承运商</span><span class="v">MOCK-EXPRESS</span>
+            <span class="k">运单号</span><span class="v mono">TRK-88213004</span>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:10px">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">知识命中（RAG）</div>
+          <div class="li" style="padding:7px 0;border:0">物流时效说明 <span class="tag">score 0.271</span><span class="s">集合 kb_1 · local-hash-256</span></div>
+          <div class="li" style="padding:7px 0;border:0">跨境退换货政策 <span class="tag">score 0.198</span><span class="s">集合 kb_1</span></div>
+          <div class="hint">向量提供方：local（非生产）</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">快捷操作</div>
+          <div class="row"><button class="btn" style="font-size:11px">建售后工单</button><button class="btn" style="font-size:11px">查物流</button></div>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:212px;left:calc(50% + 30px)">1</span>
+    <span class="pin" style="top:250px;left:calc(50% + 150px)">2</span>
+    <span class="pin" style="top:388px;left:calc(50% + 220px)">3</span>
+  </section>
+
+  <!-- 4 智能问数 -->
+  <section data-id="bi-ask" data-title="智能问数" data-crumb="M3 智能问数 / 问数" data-desc="自然语言 → 受控只读 SQL → 表格 / 图表 / 一句话结论，SQL 全程可追溯"
+           data-annos="只读守卫：仅 SELECT，拦截 DML / 未知表 / 危险函数|自动注入 org_id 与 LIMIT，用户不可关闭|意图未识别时明确提示并给建议问法，不编造 SQL|多币种结果分行展示并标注不可直接相加|每次问数写 bi_query_logs，可在「查询追踪」页复核口径">
+    <div class="split" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;gap:8px">
+            <div class="input" style="flex:1">最近 30 天销量最高的 10 个商品有哪些？</div>
+            <button class="btn primary">问数</button>
+          </div>
+          <div class="row" style="margin-top:9px;font-size:11px;color:var(--muted)">
+            <span>示例：</span><span class="tag">本月哪个平台销售额最高</span>
+            <span class="tag">哪些 SKU 低于安全库存</span><span class="tag">近 7 天毛利趋势</span>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="row" style="margin-bottom:8px">
+            <span class="tag info">intent = PRODUCT_RANKING</span>
+            <span class="tag">row_count = 10</span>
+            <span class="tag">elapsed = 46ms</span>
+            <span class="tag ok">只读 · 已注入 org_id</span>
+          </div>
+          <div class="notice info" style="margin-bottom:9px"><span>✓</span>
+            <span>近 30 天销量第一为 <b>折叠收纳箱 50L</b>（1,284 件），占 TOP10 总量的 18.6%。</span>
+          </div>
+          <table>
+            <thead><tr><th>#</th><th>商品</th><th>SKU</th><th class="num">销量（件）</th><th class="num">销售额</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>折叠收纳箱 50L</td><td class="mono">SKU-1001-BLK</td><td class="num">1,284</td><td class="num">CNY 38,520</td></tr>
+              <tr><td>2</td><td>硅胶折叠水杯</td><td class="mono">SKU-1002-GRN</td><td class="num">1,092</td><td class="num">CNY 21,840</td></tr>
+              <tr><td>3</td><td>旅行压缩袋</td><td class="mono">SKU-1003-3PC</td><td class="num">968</td><td class="num">CNY 19,360</td></tr>
+              <tr><td>4</td><td>便携晾衣绳</td><td class="mono">SKU-1004-GRY</td><td class="num">742</td><td class="num">CNY 11,130</td></tr>
+              <tr><td>5</td><td>桌面理线盒</td><td class="mono">SKU-1005-WHT</td><td class="num">651</td><td class="num">CNY 9,765</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:8px">图表建议</div>
+          <div class="bars" style="height:110px">
+            <div class="b"><i style="height:100%"></i><span>1001</span></div>
+            <div class="b"><i style="height:85%"></i><span>1002</span></div>
+            <div class="b"><i style="height:75%"></i><span>1003</span></div>
+            <div class="b"><i style="height:58%"></i><span>1004</span></div>
+            <div class="b"><i style="height:51%"></i><span>1005</span></div>
+            <div class="b"><i style="height:44%"></i><span>1006</span></div>
+            <div class="b"><i style="height:39%"></i><span>1007</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+            <div style="font-size:11.5px;font-weight:600">生成 SQL（可折叠）</div>
+            <span class="tag">只读</span>
+          </div>
+          <pre><span class="c">-- 自动注入 org_id = 1，强制 LIMIT 5000</span>
+SELECT p.name, s.sku_code,
+       SUM(oi.quantity) AS units
+FROM order_items oi
+JOIN orders o   ON o.id = oi.order_id
+JOIN product_skus s ON s.id = oi.sku_id
+JOIN products p ON p.id = s.product_id
+WHERE o.org_id = <span class="y">1</span>
+  AND o.paid_at &gt;= CURRENT_DATE - 30
+GROUP BY p.name, s.sku_code
+ORDER BY units DESC
+LIMIT 10;</pre>
+          <div class="hint" style="margin-top:8px">SQL 全文可在「查询追踪」按人/时间复核</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">口径提示</div>
+          <div class="hint" style="line-height:1.9">
+            · 销售额按 <code>orders.total_amount</code> 汇总，多币种分行<br>
+            · 销量按 <code>order_items.quantity</code> 汇总<br>
+            · 已退款订单默认不计入（状态过滤）<br>
+            · 缺货日（STOCKOUT）不计入需求基线
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:106px;left:288px">1</span>
+    <span class="pin" style="top:262px;left:calc(50% + 20px)">2</span>
+    <span class="pin" style="top:106px;left:calc(50% + 210px)">3</span>
+  </section>
+
+  <!-- 5 驾驶舱设计器 -->
+  <section data-id="dashboard" data-title="驾驶舱设计器" data-crumb="M2 智能 BI / 驾驶舱设计器" data-desc="左组件库 · 中画布 · 右配置；草稿与发布态隔离，版本可回溯"
+           data-annos="指标只能从指标字典选择（销售额/订单数/销量/毛利/库存/低库存 SKU），不允许自由 SQL|草稿与发布分离，发布生成版本快照|编辑需 dashboard:manage，发布需 dashboard:publish|大屏展示页无操作栏，按刷新间隔重取">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <div class="input" style="width:220px">跨境经营驾驶舱 <span>✎</span></div>
+      <span class="tag warn">草稿 v7（未发布）</span>
+      <span class="tag">已发布 v6</span>
+      <div style="flex:1"></div>
+      <button class="btn">预览大屏</button>
+      <button class="btn">保存草稿</button>
+      <button class="btn primary">发布（dashboard:publish）</button>
+    </div>
+    <div class="split3">
+      <div class="card">
+        <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">组件库</div>
+        <div class="list">
+          <div class="li">指标卡</div><div class="li">折线图</div><div class="li">柱状图</div>
+          <div class="li">饼图</div><div class="li">表格</div><div class="li">文本说明</div>
+        </div>
+        <div class="hint" style="margin-top:8px">拖入画布即占位，右栏配置数据</div>
+      </div>
+      <div class="card" style="background:#fbfcfe">
+        <div class="grid2" style="margin-bottom:8px">
+          <div class="card" style="padding:9px"><div class="k">销售额</div><div class="v" style="font-size:16px">¥1.28M</div></div>
+          <div class="card" style="padding:9px"><div class="k">订单数</div><div class="v" style="font-size:16px">4,812</div></div>
+        </div>
+        <div class="chart" style="height:120px;margin-bottom:8px"><div class="cap">折线图 · 指标=销量 · 维度=日期 · 筛选=近30天</div></div>
+        <div class="grid2">
+          <div class="chart" style="height:92px"><div class="cap">柱状图 · 平台销售额</div></div>
+          <div class="chart" style="height:92px"><div class="cap">表格 · 低库存 SKU</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">组件配置</div>
+        <div class="field"><label>标题</label><div class="input sm">销售趋势</div></div>
+        <div class="field"><label>指标</label><div class="input sm">销量（件） <span>▾</span></div></div>
+        <div class="field"><label>维度</label><div class="input sm">日期（按日） <span>▾</span></div></div>
+        <div class="field"><label>时间范围</label><div class="input sm">最近 30 天 <span>▾</span></div></div>
+        <div class="field"><label>图表类型</label><div class="input sm">折线 <span>▾</span></div></div>
+        <div class="hint">指标字典：销售额 / 订单数量 / 销量 / 毛利 / 库存数量 / 低库存 SKU</div>
+      </div>
+    </div>
+    <span class="pin" style="top:176px;left:206px">1</span>
+    <span class="pin" style="top:120px;left:calc(50% + 130px)">2</span>
+  </section>
+
+  <!-- 6 选品分析 -->
+  <section data-id="selection" data-title="选品分析" data-crumb="M4 商品选品 / 选品分析" data-desc="五维打分 + 权重可配置；缺失维度必须在 warnings 中披露"
+           data-annos="五维权重：需求 30% / 竞争 20% / 利润 25% / 供应 15% / 合规 10%，可配置|缺失维度不按 0 分静默计算，必须进 warnings 并在界面标灰|利润率仅在成本已知时输出，未知时标 has_unknown_cost|评审结论入库，可追溯评审人与时间">
+    <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)">
+      <div class="card">
+        <div style="font-size:12px;font-weight:600;margin-bottom:10px">候选品信息</div>
+        <div class="field"><label>商品名称</label><div class="input sm">可折叠宠物饮水机</div></div>
+        <div class="field"><label>目标平台</label><div class="input sm">Amazon US <span>▾</span></div></div>
+        <div class="field"><label>预估售价 / 成本</label><div class="row"><div class="input sm" style="flex:1">$ 34.90</div><div class="input sm" style="flex:1">$ 11.20</div></div></div>
+        <div class="field"><label>供应商</label><div class="input sm">深圳某宠物用品厂（月产能 8,000） <span>▾</span></div></div>
+        <div class="field"><label>类目竞争度</label><div class="input sm">中等 <span>▾</span></div></div>
+        <div class="field"><label>合规风险</label><div class="input sm">未知（未提供认证信息） <span>▾</span></div></div>
+        <button class="btn primary" style="width:100%;justify-content:center;margin-top:4px">开始评估</button>
+      </div>
+      <div>
+        <div class="notice"><span>!</span><span>有 1 个维度缺失（合规风险）：<b>不按 0 分计算</b>，仅按其余维度加权，并在 warnings 中披露。</span></div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="row" style="align-items:baseline;gap:14px;margin-bottom:10px">
+            <div><div class="k">综合得分</div><div class="v" style="font-size:26px;color:var(--accent)">78.4</div></div>
+            <span class="tag ok">建议：推荐</span>
+            <span class="tag warn">warnings × 1</span>
+            <div style="flex:1"></div>
+            <span class="hint">权重版本 rules_v3 · 计算 12ms</span>
+          </div>
+          <table>
+            <thead><tr><th>维度</th><th class="num">权重</th><th class="num">得分</th><th class="num">加权</th><th>依据</th></tr></thead>
+            <tbody>
+              <tr><td>需求潜力</td><td class="num">30%</td><td class="num">86</td><td class="num">25.8</td><td>同类目搜索量中位以上、竞品评论增速高</td></tr>
+              <tr><td>竞争强度</td><td class="num">20%</td><td class="num">64</td><td class="num">12.8</td><td>头部 3 家占 61% 份额</td></tr>
+              <tr><td>利润空间</td><td class="num">25%</td><td class="num">88</td><td class="num">22.0</td><td>毛利率 52.7%（成本已知）</td></tr>
+              <tr><td>供应稳定性</td><td class="num">15%</td><td class="num">80</td><td class="num">12.0</td><td>月产能 8,000、交期 18 天、MOQ 500</td></tr>
+              <tr style="background:#fffbeb"><td>合规风险</td><td class="num">10%</td><td class="num">—</td><td class="num">—</td><td><span class="tag warn">缺失：未提供认证信息（已计入 warnings）</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">评审</div>
+          <div class="row">
+            <div class="input sm" style="flex:1">评审意见（必填，会入库）</div>
+            <button class="btn">标记观察</button><button class="btn primary">进入选品池</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:186px;left:calc(50% - 30px)">1</span>
+    <span class="pin" style="top:392px;left:calc(50% + 60px)">2</span>
+  </section>
+
+  <!-- 7 预测工作台 -->
+  <section data-id="forecast" data-title="销量预测工作台" data-crumb="M5 销量预测 / 预测工作台" data-desc="选 SKU 发起异步预测任务 → 轮询进度 → 逐日结果 + 区间 + 指标"
+           data-annos="预测必须基于真实日销量；数据不足时提示所需最少天数|任务异步：POST 返回 {task_id, async:true, poll}，前端轮询任务详情|未安装依赖的模型（LightGBM / Prophet）显式报错，不用均值冒充|回测或留出期才产出指标，不展示占位数字|预测任务失败必须展示可读原因">
+    <div class="split" style="grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)">
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="grid3" style="gap:10px">
+            <div class="field"><label>SKU</label><div class="input sm">SKU-1001-BLK（折叠收纳箱） <span>▾</span></div></div>
+            <div class="field"><label>时间窗</label><div class="input sm">近 90 天 <span>▾</span></div></div>
+            <div class="field"><label>模型</label><div class="input sm">自动路由 <span>▾</span></div></div>
+          </div>
+          <div class="row" style="align-items:center">
+            <button class="btn primary">发起预测</button>
+            <span class="tag info">异步任务 #128 · RUNNING 68%</span>
+            <span class="hint">可离开页面，任务中心可见</span>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <div style="font-size:12px;font-weight:600">逐日预测（未来 30 天）</div>
+            <div class="row"><span class="tag">模型 ES_03</span><span class="tag">需求分类：趋势</span><span class="tag ok">WMAPE 22.4%</span></div>
+          </div>
+          <div class="chart" style="height:190px">
+            <div class="cap">实线=历史实际 · 虚线=预测 · 阴影=80% 预测区间</div>
+            <svg viewBox="0 0 640 190" preserveAspectRatio="none">
+              <polyline points="0,140 50,132 100,128 150,136 200,118 250,112 300,104 350,100"
+                        fill="none" stroke="#94a3b8" stroke-width="2"></polyline>
+              <polyline points="350,100 400,92 450,86 500,80 550,74 600,68 640,62"
+                        fill="none" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="6 4"></polyline>
+              <polygon points="350,100 400,84 450,76 500,68 550,60 600,52 640,46 640,80 600,88 550,96 500,104 450,112 400,120 350,116"
+                       fill="#c7d2fe" opacity=".5"></polygon>
+              <line x1="350" y1="0" x2="350" y2="190" stroke="#e2e8f0" stroke-dasharray="3 4"></line>
+            </svg>
+          </div>
+          <table style="margin-top:10px">
+            <thead><tr><th>日期</th><th class="num">预测</th><th class="num">下界</th><th class="num">上界</th><th class="num">实际</th></tr></thead>
+            <tbody>
+              <tr><td>11-18</td><td class="num">42</td><td class="num">34</td><td class="num">51</td><td class="num">—</td></tr>
+              <tr><td>11-19</td><td class="num">44</td><td class="num">35</td><td class="num">54</td><td class="num">—</td></tr>
+              <tr><td>11-20</td><td class="num">47</td><td class="num">37</td><td class="num">58</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">评估指标</div>
+          <div class="kv">
+            <span class="k">WMAPE</span><span class="v">22.4%</span>
+            <span class="k">MAE</span><span class="v">4.82 件</span>
+            <span class="k">RMSE</span><span class="v">6.31 件</span>
+            <span class="k">Bias</span><span class="v">−1.6%（略低估）</span>
+            <span class="k">评估窗口</span><span class="v">最近 30 天（留出）</span>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">数据质量与预处理</div>
+          <div class="row" style="gap:6px;margin-bottom:7px">
+            <span class="tag ok">OK 78</span><span class="tag">TRUE_ZERO 9</span>
+            <span class="tag warn">STOCKOUT 2</span><span class="tag">MISSING 1</span>
+          </div>
+          <div class="hint" style="line-height:1.8">缺货日已从需求基线剔除；1 处缺失已按前后均值插补并记录；检测到 1 个异常值（销量 &gt; 3σ）已截尾。</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">模型可用性</div>
+          <div class="list">
+            <div class="li">MA_7 / MA_14 / ES_03 / CROSTON <span class="tag ok">可用</span></div>
+            <div class="li">LGBM <span class="tag warn">依赖未安装 → 显式报错</span></div>
+            <div class="li">PROPHET <span class="tag warn">依赖未安装 → 显式报错</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:112px;left:300px">1</span>
+    <span class="pin" style="top:132px;left:calc(50% + 30px)">2</span>
+    <span class="pin" style="top:392px;left:calc(50% + 40px)">3</span>
+  </section>
+
+  <!-- 8 回测对比 -->
+  <section data-id="backtest" data-title="回测与多模型对比" data-crumb="M5 销量预测 / 回测与多模型对比" data-desc="同数据窗口跑多模型 → 指标对比 → 高亮最优 → 一键设为默认路由"
+           data-annos="必须同窗口、同粒度、同评估口径，否则不可比|缺指标的模型留空并说明原因，不填 0|最优模型高亮，采纳后更新默认路由（可回滚）|回测任务同样异步，结果可导出">
+    <div class="card" style="margin-bottom:12px">
+      <div class="row" style="align-items:flex-end">
+        <div class="field" style="flex:1"><label>评估窗口</label><div class="input sm">2026-08-01 ~ 2026-10-31（92 天） <span>▾</span></div></div>
+        <div class="field" style="flex:1"><label>SKU 范围</label><div class="input sm">16 个 SKU（全部） <span>▾</span></div></div>
+        <div class="field" style="flex:1"><label>候选模型</label><div class="input sm">MA_7 / MA_14 / ES_03 / CROSTON <span>▾</span></div></div>
+        <button class="btn primary">开始回测</button>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px">指标对比（越小越好）</div>
+        <table>
+          <thead><tr><th>模型</th><th class="num">WMAPE</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">Bias</th><th>结论</th></tr></thead>
+          <tbody>
+            <tr style="background:#ecfdf5"><td><b>ES_03</b></td><td class="num"><b>21.8%</b></td><td class="num">4.61</td><td class="num">6.02</td><td class="num">−1.1%</td><td><span class="tag ok">最优</span></td></tr>
+            <tr><td>MA_14</td><td class="num">26.4%</td><td class="num">5.42</td><td class="num">7.18</td><td class="num">+2.8%</td><td>—</td></tr>
+            <tr><td>MA_7</td><td class="num">31.2%</td><td class="num">6.05</td><td class="num">8.44</td><td class="num">+4.6%</td><td>—</td></tr>
+            <tr><td>CROSTON</td><td class="num">38.9%</td><td class="num">7.11</td><td class="num">9.02</td><td class="num">−5.2%</td><td><span class="tag">仅适合间歇需求</span></td></tr>
+            <tr><td>LGBM</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><span class="tag warn">依赖未安装（不填 0 冒充）</span></td></tr>
+          </tbody>
+        </table>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary">采用 ES_03 作为默认路由</button>
+          <button class="btn">导出 CSV</button>
+          <span class="hint">采用后可在「模型管理」回滚</span>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px">逐 SKU WMAPE 分布</div>
+        <div class="bars" style="height:170px">
+          <div class="b"><i style="height:38%;background:#a7f3d0"></i><span>1001</span></div>
+          <div class="b"><i style="height:52%;background:#a7f3d0"></i><span>1002</span></div>
+          <div class="b"><i style="height:64%;background:#bfdbfe"></i><span>1003</span></div>
+          <div class="b"><i style="height:78%;background:#fde68a"></i><span>1004</span></div>
+          <div class="b"><i style="height:44%;background:#a7f3d0"></i><span>1005</span></div>
+          <div class="b"><i style="height:88%;background:#fecaca"></i><span>1006</span></div>
+        </div>
+        <div class="hint" style="margin-top:8px">1006 误差偏高：新品期数据不足（PRE_LAUNCH 6 天），建议改用同类均值法</div>
+      </div>
+    </div>
+    <span class="pin" style="top:132px;left:420px">1</span>
+    <span class="pin" style="top:392px;left:300px">2</span>
+  </section>
+
+  <!-- 9 补货总览 -->
+  <section data-id="repl-overview" data-title="补货总览" data-crumb="M6 智能补货 / 补货总览" data-desc="指标卡 + 风险提示 + 任务列表（状态/计划类型/覆盖率）"
+           data-annos="SMART 计划必须引用成功预测，否则 409 FORECAST_REQUIRED|NORMAL 计划必须标注 AVG_FALLBACK（历史代理），界面不得暗示是预测|风险标签：预算超限 / 产能不足 / 临期 / 未绑定供应商|覆盖天数 = (在库 + 在途) / 近 30 天日均">
+    <div class="grid4" style="margin-bottom:12px">
+      <div class="card"><div class="k">待审批</div><div class="v" style="color:var(--accent)">3</div><div class="d">最长等待 6 小时</div></div>
+      <div class="card"><div class="k">执行中</div><div class="v">2</div><div class="d">1 单已下 PO</div></div>
+      <div class="card"><div class="k">本周 PO 金额</div><div class="v">¥ 186,400</div><div class="d">预算使用 62%</div></div>
+      <div class="card"><div class="k">风险 SKU</div><div class="v" style="color:var(--warn)">5</div><div class="d">预算 2 · 产能 2 · 临期 1</div></div>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-bottom:10px">
+        <div class="input sm" style="width:150px">状态：全部 <span>▾</span></div>
+        <div class="input sm" style="width:150px">计划类型：全部 <span>▾</span></div>
+        <div class="input sm" style="width:150px">风险：全部 <span>▾</span></div>
+        <div style="flex:1"></div>
+        <button class="btn">导出</button><button class="btn primary">发起补货</button>
+      </div>
+      <table>
+        <thead><tr><th>补货单号</th><th>计划类型</th><th>状态</th><th class="num">SKU</th><th class="num">建议金额</th><th class="num">覆盖天数</th><th>风险</th><th>提交人</th><th>更新时间</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">RB-20261117-0001</td><td><span class="tag info">SMART</span></td><td><span class="tag warn">READY_FOR_REVIEW</span></td><td class="num">6</td><td class="num">¥ 42,800</td><td class="num">34</td><td><span class="tag">—</span></td><td>operator</td><td>10 分钟前</td></tr>
+          <tr><td class="mono">RB-20261117-0002</td><td><span class="tag info">SMART</span></td><td><span class="tag warn">READY_FOR_REVIEW</span></td><td class="num">3</td><td class="num">¥ 18,600</td><td class="num">28</td><td><span class="tag warn">预算压力</span></td><td>operator</td><td>32 分钟前</td></tr>
+          <tr><td class="mono">RB-20261116-0007</td><td><span class="tag">NORMAL</span> <span class="tag mock">AVG_FALLBACK</span></td><td><span class="tag ok">APPROVED</span></td><td class="num">4</td><td class="num">¥ 9,300</td><td class="num">21</td><td><span class="tag">—</span></td><td>purchaser</td><td>昨天</td></tr>
+          <tr><td class="mono">RB-20261116-0006</td><td><span class="tag info">SMART</span></td><td><span class="tag info">PURCHASE_ORDERED</span></td><td class="num">2</td><td class="num">¥ 26,900</td><td class="num">41</td><td><span class="tag ok">凭证已归档</span></td><td>purchaser</td><td>昨天</td></tr>
+          <tr><td class="mono">RB-20261115-0003</td><td><span class="tag info">SMART</span></td><td><span class="tag ok">SHIPPED</span></td><td class="num">5</td><td class="num">¥ 33,200</td><td class="num">36</td><td><span class="tag ok">已回写在途</span></td><td>purchaser</td><td>2 天前</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <span class="pin" style="top:96px;left:250px">3</span>
+    <span class="pin" style="top:300px;left:330px">2</span>
+    <span class="pin" style="top:352px;left:250px">1</span>
+  </section>
+
+  <!-- 10 发起补货 -->
+  <section data-id="repl-new" data-title="发起补货（试算 + 建单）" data-crumb="M6 智能补货 / 发起补货" data-desc="三步：选择范围 → 预览计算（暴露 IP/SS/ROP/S/Q）→ 提交审批"
+           data-annos="计划类型 SMART 必须选择「成功的」预测任务；无效则 409 FORECAST_REQUIRED|NORMAL 计划自动标注 AVG_FALLBACK + warnings，界面明确写「历史均值代理」|试算必须逐 SKU 暴露中间量与约束命中，不能只给最终建议量|人工覆盖建议量需填理由，并写入快照|同 idempotency_key 重复提交返回同一单，不重复建单">
+    <div class="steps">
+      <div class="s on"><b>1</b>选择范围</div><div class="sep"></div>
+      <div class="s on"><b>2</b>预览计算</div><div class="sep"></div>
+      <div class="s"><b>3</b>提交审批</div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="grid4" style="gap:10px">
+        <div class="field"><label>计划类型</label><div class="input sm">SMART（智能补货） <span>▾</span></div></div>
+        <div class="field"><label>预测任务</label><div class="input sm">#128（SUCCESS · 11-17 02:41） <span>▾</span></div></div>
+        <div class="field"><label>店铺 / 仓</label><div class="input sm">全部店铺 · 默认仓 <span>▾</span></div></div>
+        <div class="field"><label>预算上限</label><div class="input sm">¥ 80,000</div></div>
+      </div>
+      <div class="row" style="align-items:center">
+        <span class="tag info">已选 6 个 SKU</span>
+        <span class="tag ok">预测有效</span>
+        <span class="tag">rules_v3</span>
+        <div style="flex:1"></div>
+        <button class="btn">重新试算</button>
+      </div>
+    </div>
+    <div class="split" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)">
+      <div class="card">
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px">试算明细（中间量全暴露）</div>
+        <table>
+          <thead><tr>
+            <th>SKU</th><th class="num">IP</th><th class="num">SS</th><th class="num">ROP</th>
+            <th class="num">S</th><th class="num">原始 Q</th><th class="num">建议 Q</th><th>约束命中</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="mono">SKU-1001-BLK</td><td class="num">128</td><td class="num">72</td><td class="num">186</td><td class="num">420</td><td class="num">292</td><td class="num"><b>300</b></td><td><span class="tag">整箱 12 → 300</span></td></tr>
+            <tr><td class="mono">SKU-1002-GRN</td><td class="num">96</td><td class="num">41</td><td class="num">118</td><td class="num">240</td><td class="num">144</td><td class="num"><b>200</b></td><td><span class="tag warn">MOQ 200</span></td></tr>
+            <tr><td class="mono">SKU-1003-3PC</td><td class="num">318</td><td class="num">66</td><td class="num">210</td><td class="num">380</td><td class="num">62</td><td class="num"><b>62</b></td><td><span class="tag">—</span></td></tr>
+            <tr><td class="mono">SKU-1004-GRY</td><td class="num">54</td><td class="num">88</td><td class="num">142</td><td class="num">300</td><td class="num">246</td><td class="num"><b>180</b></td><td><span class="tag warn">产能上限 180</span></td></tr>
+            <tr><td class="mono">SKU-1005-WHT</td><td class="num">210</td><td class="num">52</td><td class="num">160</td><td class="num">280</td><td class="num">70</td><td class="num"><b>72</b></td><td><span class="tag">整箱 24</span></td></tr>
+            <tr><td class="mono">SKU-1006-SET</td><td class="num">12</td><td class="num">104</td><td class="num">208</td><td class="num">460</td><td class="num">448</td><td class="num"><b>360</b></td><td><span class="tag bad">预算截断</span></td></tr>
+          </tbody>
+        </table>
+        <div class="hint" style="margin-top:8px">合计 1,174 件 / ¥ 78,900（预算 ¥80,000 · 使用 98.6%）</div>
+      </div>
+      <div>
+        <div class="notice"><span>!</span><span>SKU-1006 受预算约束：按收益率截断 448 → 360，已写入快照说明。</span></div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">约束收敛（按固定顺序）</div>
+          <div class="timeline">
+            <div class="t"><div class="h">① MOQ</div><div class="m">1002：144 → 200</div></div>
+            <div class="t"><div class="h">② 整箱倍数</div><div class="m">1001：292 → 300；1005：70 → 72</div></div>
+            <div class="t"><div class="h">③ 供应商产能</div><div class="m">1004：246 → 180（月产能 − 在途）</div></div>
+            <div class="t"><div class="h">④ 预算</div><div class="m">1006：448 → 360（按收益率排序截断）</div></div>
+            <div class="t"><div class="h">⑤ 仓位 / ⑥ 保质期 / ⑦ 调拨</div><div class="m">未触发</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">提交</div>
+          <div class="input sm" style="margin-bottom:8px">覆盖建议量（可选，需填理由）</div>
+          <div class="input sm" style="height:44px;align-items:flex-start;padding-top:6px">备注：</div>
+          <button class="btn primary" style="width:100%;justify-content:center;margin-top:8px">提交审批</button>
+          <div class="hint" style="margin-top:6px">提交后状态 → READY_FOR_REVIEW；审批人不得是本人</div>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:150px;left:calc(50% - 130px)">1</span>
+    <span class="pin" style="top:300px;left:250px">3</span>
+    <span class="pin" style="top:392px;left:calc(50% + 20px)">4</span>
+  </section>
+
+  <!-- 11 智能补货引擎 -->
+  <section data-id="planner" data-title="智能补货引擎" data-crumb="M6 智能补货 / 智能补货引擎" data-desc="单 SKU 深度试算：公式参数可调，7 类约束逐步收敛过程可视化"
+           data-annos="公式：IP / SS = Z·σd·√L / ROP / S = D_prot + SS / Q = S − IP|服务水平 Z 值影响安全库存，需展示 σd、L、Z 三个输入|约束顺序固定不可跳步，每步记录影响量|结果只作建议，必须经提交-审批才可能生成 PO">
+    <div class="split3" style="grid-template-columns:230px minmax(0,1fr) 230px">
+      <div class="card">
+        <div style="font-size:11.5px;font-weight:600;margin-bottom:8px">参数</div>
+        <div class="field"><label>SKU</label><div class="input sm">SKU-1001-BLK <span>▾</span></div></div>
+        <div class="field"><label>服务水平</label><div class="input sm">95%（Z=1.65） <span>▾</span></div></div>
+        <div class="field"><label>提前期 L</label><div class="input sm">18 天</div></div>
+        <div class="field"><label>保护期</label><div class="input sm">35 天</div></div>
+        <div class="field"><label>计划类型</label><div class="input sm">SMART <span>▾</span></div></div>
+        <button class="btn primary" style="width:100%;justify-content:center">重新计算</button>
+        <div class="hint" style="margin-top:8px">预测任务 #128 · 近 90 天 · 需求分类=趋势</div>
+      </div>
+      <div>
+        <div class="grid3" style="margin-bottom:10px">
+          <div class="card"><div class="k">IP 库存位置</div><div class="v" style="font-size:17px">128</div><div class="d">在库 96 + 在途 60 − 承诺 28</div></div>
+          <div class="card"><div class="k">SS 安全库存</div><div class="v" style="font-size:17px">72</div><div class="d">Z 1.65 × σd 9.7 × √18</div></div>
+          <div class="card"><div class="k">ROP 再订货点</div><div class="v" style="font-size:17px">186</div><div class="d">日均 6.3 × L 18 + SS</div></div>
+        </div>
+        <div class="card" style="margin-bottom:10px">
+          <div class="row" style="justify-content:space-between">
+            <div><div class="k">S 目标水位</div><div class="v" style="font-size:20px">420</div></div>
+            <div><div class="k">原始 Q</div><div class="v" style="font-size:20px">292</div></div>
+            <div><div class="k">建议 Q</div><div class="v" style="font-size:24px;color:var(--accent)">300</div></div>
+            <div><div class="k">预计到货覆盖</div><div class="v" style="font-size:20px">34 天</div></div>
+            <div><div class="k">金额</div><div class="v" style="font-size:20px">¥ 8,700</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:8px">收敛过程（原始 292 → 建议 300）</div>
+          <table>
+            <thead><tr><th>#</th><th>约束</th><th class="num">进入</th><th class="num">出手</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>①</td><td>MOQ</td><td class="num">292</td><td class="num">292</td><td>MOQ 200，未触发</td></tr>
+              <tr><td>②</td><td>整箱倍数</td><td class="num">292</td><td class="num">300</td><td>箱规 12 → 向上取整 25 箱</td></tr>
+              <tr><td>③</td><td>供应商产能</td><td class="num">300</td><td class="num">300</td><td>月产能 12,000 − 在途 0，未触发</td></tr>
+              <tr><td>④</td><td>预算</td><td class="num">300</td><td class="num">300</td><td>剩余预算充足</td></tr>
+              <tr><td>⑤</td><td>仓位容量</td><td class="num">300</td><td class="num">300</td><td>可用容量 4,200</td></tr>
+              <tr><td>⑥</td><td>保质期</td><td class="num">300</td><td class="num">300</td><td>非临期品，不适用</td></tr>
+              <tr><td>⑦</td><td>调拨建议</td><td class="num">—</td><td class="num">—</td><td>他仓无可用余量</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:10px">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">本次告警</div>
+          <div class="row" style="gap:6px"><span class="tag ok">无 STALE_FORECAST</span><span class="tag ok">无 HORIZON_SHORT</span></div>
+          <div class="hint" style="margin-top:7px">预测 11-17 02:41 生成，覆盖 30 天 ≥ 保护期 35 天？否 → 已按覆盖不足提示</div>
+        </div>
+        <div class="card">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">下一步</div>
+          <div class="row"><button class="btn">加入补货单</button><button class="btn ghost">对比普通计划</button></div>
+          <div class="hint" style="margin-top:7px">普通计划（NORMAL）使用历史均值代理，会标注 AVG_FALLBACK</div>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:186px;left:270px">1</span>
+    <span class="pin" style="top:342px;left:calc(50% + 20px)">2</span>
+  </section>
+
+  <!-- 12 审批中心 -->
+  <section data-id="approval" data-title="审批中心" data-crumb="M6 智能补货 / 审批中心" data-desc="待审批列表 + 详情（明细/风险/快照链）+ 通过/驳回（驳回必填理由）"
+           data-annos="提交人不得审批自己的单：403 SEGREGATION_OF_DUTY|审批动作写 replenishment_approvals 与审计日志|快照链展示每阶段 input_hash，可 verify-reproducible 校验|驳回必须填理由，单据退回 DRAFT 可修改重提|金额超限或风险 SKU 需要更高级别审批（见规则配置）">
+    <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)">
+      <div>
+        <div class="card" style="margin-bottom:10px">
+          <div class="row"><div class="input sm" style="width:120px">状态：待审批 <span>▾</span></div><div class="input sm" style="width:120px">金额 ≥ ¥10,000</div></div>
+        </div>
+        <div class="list">
+          <div class="li on">RB-20261117-0001 <span class="tag warn">待审批</span><span class="s">6 SKU · ¥42,800 · operator 提交 · 10 分钟前</span></div>
+          <div class="li">RB-20261117-0002 <span class="tag warn">待审批</span><span class="s">3 SKU · ¥18,600 · operator 提交 · 风险：预算压力</span></div>
+          <div class="li">RB-20261117-0003 <span class="tag warn">待审批</span><span class="s">1 SKU · ¥12,400 · purchaser 提交 · 你不可审批（同人）</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:flex-start">
+          <div>
+            <div style="font-size:13px;font-weight:650">RB-20261117-0001 <span class="tag info">SMART</span> <span class="tag warn">READY_FOR_REVIEW</span></div>
+            <div class="hint" style="margin-top:3px">提交人 operator · 预测任务 #128 · rules_v3 · 提交时间 11-17 10:12</div>
+          </div>
+          <div style="text-align:right"><div class="k">建议金额</div><div class="v" style="font-size:19px">¥ 42,800</div></div>
+        </div>
+        <table style="margin:10px 0">
+          <thead><tr><th>SKU</th><th class="num">建议 Q</th><th class="num">金额</th><th>约束</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">SKU-1001-BLK</td><td class="num">300</td><td class="num">¥ 8,700</td><td><span class="tag">整箱</span></td></tr>
+            <tr><td class="mono">SKU-1002-GRN</td><td class="num">200</td><td class="num">¥ 6,200</td><td><span class="tag warn">MOQ</span></td></tr>
+            <tr><td class="mono">SKU-1003-3PC</td><td class="num">62</td><td class="num">¥ 2,170</td><td><span class="tag">—</span></td></tr>
+            <tr><td class="mono">SKU-1004-GRY</td><td class="num">180</td><td class="num">¥ 5,400</td><td><span class="tag warn">产能</span></td></tr>
+            <tr><td class="mono">SKU-1005-WHT</td><td class="num">72</td><td class="num">¥ 2,880</td><td><span class="tag">整箱</span></td></tr>
+            <tr><td class="mono">SKU-1006-SET</td><td class="num">360</td><td class="num">¥ 17,450</td><td><span class="tag bad">预算截断</span></td></tr>
+          </tbody>
+        </table>
+        <div class="grid2">
+          <div>
+            <div style="font-size:11.5px;font-weight:600;margin-bottom:6px">快照链</div>
+            <div class="timeline">
+              <div class="t"><div class="h">CREATED</div><div class="m">11-17 10:12 · hash 7f3a…c21</div></div>
+              <div class="t"><div class="h">READY_FOR_REVIEW</div><div class="m">11-17 10:12 · hash 7f3a…c21</div></div>
+            </div>
+            <button class="btn" style="font-size:11px">校验可复现性</button>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:600;margin-bottom:6px">风险</div>
+            <div class="row" style="gap:6px"><span class="tag">预算使用 98.6%</span><span class="tag warn">1006 削减 88 件</span></div>
+            <div class="hint" style="margin-top:6px">预测 11-17 生成（0 天前），无 STALE 告警</div>
+          </div>
+        </div>
+        <div class="notice" style="margin:10px 0 8px"><span>!</span><span>当前登录用户 = 提交人 operator 时，「通过」按钮置灰：<b>提交人不得审批自己的单据</b>（403 SEGREGATION_OF_DUTY）。</span></div>
+        <div class="row">
+          <div class="input sm" style="flex:1">审批意见（驳回必填）</div>
+          <button class="btn danger">驳回</button>
+          <button class="btn primary">通过</button>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:196px;left:calc(50% + 340px)">1</span>
+    <span class="pin" style="top:470px;left:calc(50% - 40px)">2</span>
+    <span class="pin" style="top:524px;left:calc(50% + 20px)">3</span>
+  </section>
+
+  <!-- 13 采购履约 -->
+  <section data-id="fulfillment" data-title="采购履约" data-crumb="M6 智能补货 / 采购履约" data-desc="8 态状态机 + 凭证上传 + 在途回写结果 + 可复现校验"
+           data-annos="合法流转：APPROVED→EXECUTING→PURCHASE_ORDERED→INSPECTED→SHIPPED|进入 PURCHASE_ORDERED 与 SHIPPED 必须有凭证（EVIDENCE_REQUIRED）|PO 生成即回写 in_transit 并写 InventoryTransaction(INBOUND)|非法跳转（如 APPROVED→SHIPPED）返回 400 INVALID_TRANSITION|每阶段落快照，verify-reproducible 返回 identical 与差异字段">
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div class="tag ok">DRAFT</div><span>→</span>
+        <div class="tag ok">READY_FOR_REVIEW</div><span>→</span>
+        <div class="tag ok">APPROVED</div><span>→</span>
+        <div class="tag ok">EXECUTING</div><span>→</span>
+        <div class="tag info" style="font-weight:700">PURCHASE_ORDERED（当前）</div><span>→</span>
+        <div class="tag">INSPECTED</div><span>→</span>
+        <div class="tag">SHIPPED</div>
+        <div style="flex:1"></div>
+        <span class="hint">RB-20261116-0006 · PO-20261116-0004</span>
+      </div>
+    </div>
+    <div class="split" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="font-size:12px;font-weight:600;margin-bottom:8px">PO 与在途回写</div>
+          <div class="grid2">
+            <div class="kv">
+              <span class="k">PO 号</span><span class="v mono">PO-20261116-0004</span>
+              <span class="k">供应商</span><span class="v">深圳收纳用品厂</span>
+              <span class="k">数量</span><span class="v">300 件</span>
+              <span class="k">金额</span><span class="v">¥ 8,700</span>
+            </div>
+            <div class="kv">
+              <span class="k">在途（前）</span><span class="v">0</span>
+              <span class="k">在途（后）</span><span class="v" style="color:var(--ok);font-weight:700">+300</span>
+              <span class="k">库存流水</span><span class="v mono">INBOUND · ref PO-20261116-0004</span>
+              <span class="k">version</span><span class="v">12 → 13</span>
+            </div>
+          </div>
+          <div class="notice ok" style="margin-top:10px"><span>✓</span><span>下 PO 成功：已回写在途库存并写入库存流水（inventory_transactions.tx_type=INBOUND）。</span></div>
+        </div>
+        <div class="card">
+          <div style="font-size:12px;font-weight:600;margin-bottom:8px">推进状态</div>
+          <div class="grid2">
+            <div>
+              <div class="field"><label>目标状态</label><div class="input sm">INSPECTED（验货） <span>▾</span></div></div>
+              <div class="field"><label>验货结论</label><div class="input sm">合格 / 部分不良 <span>▾</span></div></div>
+            </div>
+            <div>
+              <div class="field"><label>凭证（进入 PO/发货必填）</label><div class="input sm" style="border-style:dashed;color:var(--accent)">＋ 上传凭证（PDF / 图片，≤25MB）</div></div>
+              <div class="field"><label>运单号 / 承运商</label><div class="row"><div class="input sm" style="flex:1">TRK-…</div><div class="input sm" style="flex:1">承运商 ▾</div></div></div>
+            </div>
+          </div>
+          <div class="row"><button class="btn primary">提交流转</button><button class="btn ghost">校验可复现性</button>
+            <span class="hint" style="align-self:center">跳级会被拒绝：APPROVED → SHIPPED = 400 INVALID_TRANSITION</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="font-size:12px;font-weight:600;margin-bottom:8px">阶段快照</div>
+          <div class="timeline">
+            <div class="t"><div class="h">CREATED</div><div class="m">11-16 09:02 · hash 3b91…7d4 · SL 95%</div></div>
+            <div class="t"><div class="h">APPROVED</div><div class="m">11-16 11:20 · hash 3b91…7d4 · by orgadmin</div></div>
+            <div class="t"><div class="h">EXECUTING</div><div class="m">11-16 13:05 · hash 9c02…a11</div></div>
+            <div class="t"><div class="h">PURCHASE_ORDERED</div><div class="m">11-16 15:40 · hash 9c02…a11 · 凭证 obj#31</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:12px;font-weight:600;margin-bottom:8px">可复现校验结果</div>
+          <pre>{
+  "task_no": "RB-20261116-0006",
+  <span class="g">"identical": true</span>,
+  "checked_stages": 4,
+  "diff_fields": [],
+  "rules_version": "rules_v3"
+}</pre>
+          <div class="hint" style="margin-top:7px">同输入重算后与快照逐字段一致；不一致时会列出 diff_fields 供追查。</div>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:150px;left:300px">1</span>
+    <span class="pin" style="top:250px;left:calc(50% - 120px)">2</span>
+    <span class="pin" style="top:392px;left:calc(50% + 240px)">3</span>
+  </section>
+
+  <!-- 14 内容创作 -->
+  <section data-id="content" data-title="内容创作" data-crumb="M7 内容创作 / 内容创作" data-desc="Listing / 卖点 / 关键词 / 图片提示词生成 + 合规检查 + 人工审核"
+           data-annos="输出携带 generation_params（模型/语言/平台/mode），便于判断是否为 MOCK|未配置 ComfyUI 时生成真实占位 PNG 并标注 PLACEHOLDER，不谎称 AI 成图|视频生成返回 NOT_CONFIGURED，不产出假视频|合规检查结果与人工审核（驳回必填理由）都留痕|未放行内容不得标记为「可发布」">
+    <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)">
+      <div class="card">
+        <div style="font-size:12px;font-weight:600;margin-bottom:10px">生成参数</div>
+        <div class="field"><label>商品</label><div class="input sm">折叠收纳箱 50L <span>▾</span></div></div>
+        <div class="field"><label>平台</label><div class="input sm">Amazon US <span>▾</span></div></div>
+        <div class="field"><label>语言</label><div class="input sm">English <span>▾</span></div></div>
+        <div class="field"><label>风格</label><div class="input sm">Professional / 突出容量与耐用 <span>▾</span></div></div>
+        <div class="row" style="gap:6px;margin:8px 0 10px">
+          <span class="tag mock">LLM: mock-deterministic-v1</span>
+          <span class="tag warn">ComfyUI: 未配置</span>
+        </div>
+        <button class="btn primary" style="width:100%;justify-content:center">生成 Listing</button>
+        <div class="row" style="margin-top:8px"><button class="btn" style="flex:1;justify-content:center">卖点</button><button class="btn" style="flex:1;justify-content:center">关键词</button></div>
+        <div class="row" style="margin-top:8px"><button class="btn" style="flex:1;justify-content:center">图片提示词</button><button class="btn disabled" style="flex:1;justify-content:center">视频（未配置）</button></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="row" style="gap:4px;margin-bottom:10px">
+            <span class="tag info">标题</span><span class="tag">五点描述</span><span class="tag">长描述</span>
+            <span class="tag">关键词</span><span class="tag">图片提示词</span>
+            <div style="flex:1"></div>
+            <span class="hint">字符数 182 / 200</span>
+          </div>
+          <div style="font-size:12.5px;line-height:1.8;color:var(--ink2)">
+            <b>Collapsible Storage Bin 50L — Stackable Clothes Organizer with Reinforced Handles, Dust-Proof Oxford Fabric, Foldable When Not in Use (Black)</b>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn">复制</button><button class="btn">保存到素材库</button><button class="btn">提交合规审核</button>
+          </div>
+        </div>
+        <div class="grid2" style="margin-bottom:12px">
+          <div class="card">
+            <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">合规检查</div>
+            <div style="font-size:11.5px;line-height:1.9;color:var(--ink2)">
+              <div>· 禁用词（best / No.1 / 100%）<span class="tag ok">未命中</span></div>
+              <div>· 医疗/功效宣称 <span class="tag ok">未命中</span></div>
+              <div>· 商标词 <span class="tag warn">含「Oxford」需类目确认</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">图片（占位）</div>
+            <div style="height:74px;border:1px dashed var(--line2);border-radius:8px;display:grid;place-items:center;
+                        background:repeating-linear-gradient(45deg,#fbfcfe,#fbfcfe 8px,#f4f6fb 9px);font-size:10.5px;color:var(--muted)">
+              PLACEHOLDER.png 512×512
+            </div>
+            <div class="hint" style="margin-top:5px">ComfyUI 未配置：生成真实 PNG 占位图并标注，非 AI 成图</div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="font-size:11.5px;font-weight:600;margin-bottom:7px">人工审核</div>
+          <div class="row">
+            <div class="input sm" style="flex:1">审核意见（驳回必填）</div>
+            <button class="btn danger">驳回</button><button class="btn primary">放行</button>
+          </div>
+          <div class="hint" style="margin-top:6px">审核人需 content:review；放行后状态 PENDING_REVIEW → APPROVED</div>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:186px;left:calc(50% - 120px)">1</span>
+    <span class="pin" style="top:392px;left:calc(50% + 210px)">2</span>
+    <span class="pin" style="top:520px;left:calc(50% + 60px)">3</span>
+  </section>
+
+  <!-- 15 服务状态 -->
+  <section data-id="status" data-title="服务状态" data-crumb="系统管理 / 服务状态" data-desc="依赖真实状态与降级标注：不允许「绿色健康但实际在跑假数据」"
+           data-annos="/health 报 DB / Redis（含 backend 与 fallback 标记）/ LLM（is_mock、effective_provider）/ 向量（production_ready）|/ready 只在 DB 不可用返回 503，并报 outbox 积压与 worker 心跳|配了真实 LLM 却没 key → 生成类接口 503 LLM_NOT_CONFIGURED，不静默退回 mock|Redis 内存兜底时 redis_backend=memory、redis_is_fallback=true，可告警|worker.stale=true 表示有积压但长时间未消费">
+    <div class="notice"><span>i</span><span>本页状态来自真实探针：<code>/api/v1/health</code>、<code>/api/v1/ready</code>、<code>/api/v1/service-status</code>。</span></div>
+    <div class="grid3" style="margin-bottom:12px">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><div class="k">数据库</div><span class="tag ok">可用</span></div>
+        <div class="hint" style="margin-top:6px">PostgreSQL 16（唯一业务库）；<code>/ready</code> 唯一硬依赖</div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><div class="k">Redis</div><span class="tag warn">内存兜底</span></div>
+        <div class="hint" style="margin-top:6px"><code>redis_backend=memory</code> · <code>redis_is_fallback=true</code>：功能可用但重启即丢、多副本不共享</div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><div class="k">LLM</div><span class="tag mock">MOCK</span></div>
+        <div class="hint" style="margin-top:6px"><code>provider=mock</code> · <code>is_mock=true</code> · <code>effective_provider=mock</code>；配真实 provider 无 key 时生成接口 503</div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><div class="k">向量库</div><span class="tag warn">非生产</span></div>
+        <div class="hint" style="margin-top:6px"><code>provider=local</code> · <code>requested_provider=milvus</code> · <code>production_ready=false</code>（降级可见，不冒充）</div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><div class="k">对象存储</div><span class="tag warn">test_stub</span></div>
+        <div class="hint" style="margin-top:6px">生产用 MinIO；不可达时上传 503，不静默落本地盘</div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><div class="k">Worker</div><span class="tag ok">healthy</span></div>
+        <div class="hint" style="margin-top:6px"><code>stale=false</code> · 上次消费 0.2s 前 · 阈值 <code>WORKER_STALE_SECONDS=120</code></div>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px">就绪探针 /ready</div>
+        <pre>{
+  "status": "ready",
+  "database": true,
+  "outbox": {
+    "pending": 0, "done": 38, "dead_letter": 0,
+    "last_processed_at": "2026-11-18T03:57:25Z",
+    "oldest_pending_seconds": null
+  },
+  "worker": {
+    "available": true, "healthy": true, <span class="g">"stale": false</span>,
+    "seconds_since_last_drain": 0.2,
+    "threshold_seconds": 120, "status": "NO_WORK"
+  }
+}</pre>
+      </div>
+      <div class="card">
+        <div style="font-size:12px;font-weight:600;margin-bottom:8px">告警建议（建议接入监控）</div>
+        <div class="list">
+          <div class="li">worker.stale = true <span class="tag bad">P1</span><span class="s">有积压但超过阈值未消费</span></div>
+          <div class="li">outbox.dead_letter &gt; 0 <span class="tag bad">P1</span><span class="s">死信需人工处理</span></div>
+          <div class="li">redis_is_fallback = true <span class="tag warn">P2</span><span class="s">缓存降级，性能与一致性风险</span></div>
+          <div class="li">llm.is_mock = true（生产环境）<span class="tag warn">P2</span><span class="s">说明仍在演示模式</span></div>
+          <div class="li">/ready 503 <span class="tag bad">P0</span><span class="s">摘流量</span></div>
+        </div>
+      </div>
+    </div>
+    <span class="pin" style="top:120px;left:250px">1</span>
+    <span class="pin" style="top:120px;left:calc(50% + 10px)">4</span>
+    <span class="pin" style="top:338px;left:200px">2</span>
+  </section>
+</template>
+
+<script>
+(function () {
+  var screens = {};
+  var order = [];
+  var tpl = document.getElementById('screens');
+  tpl.content.querySelectorAll('section').forEach(function (s) {
+    screens[s.dataset.id] = s;
+    order.push(s.dataset.id);
+  });
+
+  var nav = document.getElementById('nav');
+  var viewport = document.getElementById('viewport');
+  var scrTitle = document.getElementById('scrTitle');
+  var scrDesc = document.getElementById('scrDesc');
+  var annoItems = document.getElementById('annoItems');
+  var annoToggle = document.getElementById('annoToggle');
+  var stageEl = document.querySelector('.stage');
+  var current = 'flow';
+
+  // 每屏共用的 App 框架侧栏（装饰性，仅表达信息架构）
+  var APP_SIDE = [
+    ['工作台', ['经营总览']],
+    ['M1 智能客服', ['客服工作台', '商品知识库', '售后工单与统计']],
+    ['M2 智能 BI', ['驾驶舱列表', '驾驶舱设计器', '大屏展示']],
+    ['M3 智能问数', ['智能问数', '查询追踪']],
+    ['M4 商品选品', ['选品分析']],
+    ['M5 销量预测', ['销量预测', '模型管理', '预测结果与评估', '回测与多模型对比', '预测引擎']],
+    ['M6 智能补货', ['补货总览', '发起补货', '补货计划', '智能补货引擎', '审批中心', '采购履约']],
+    ['M7 内容创作', ['内容创作', '素材库', 'ComfyUI 工作流', '合规与人工审核']],
+    ['基础数据', ['供应商与产能', '仓库管理', 'SKU 管理', '商品与 SKU', '订单', '库存']],
+    ['系统管理', ['任务中心', 'Agent 与 Skills', 'Agent 运行记录', 'RAG 知识库', '文件与对象存储', '用户管理', '角色权限', '审计日志', '服务状态']]
+  ];
+
+  function appSide(activeTitle) {
+    var html = '';
+    APP_SIDE.forEach(function (g) {
+      html += '<div class="g">' + g[0] + '</div>';
+      g[1].forEach(function (t) {
+        html += '<div class="it' + (t === activeTitle ? ' on' : '') + '">' + t + '</div>';
+      });
+    });
+    return html;
+  }
+
+  // 屏幕 → 框架侧栏应高亮的菜单项
+  var SIDE_ACTIVE = {
+    'login': null, 'overview': '经营总览', 'cs-console': '客服工作台',
+    'bi-ask': '智能问数', 'dashboard': '驾驶舱设计器', 'selection': '选品分析',
+    'forecast': '销量预测', 'backtest': '回测与多模型对比',
+    'repl-overview': '补货总览', 'repl-new': '发起补货', 'planner': '智能补货引擎',
+    'approval': '审批中心', 'fulfillment': '采购履约',
+    'content': '内容创作', 'status': '服务状态', 'flow': null
+  };
+
+  function render(id) {
+    var s = screens[id];
+    if (!s) return;
+    current = id;
+    scrTitle.textContent = s.dataset.title;
+    scrDesc.textContent = s.dataset.desc || '';
+
+    var anno = (s.dataset.annos || '').split('|').filter(Boolean);
+    annoItems.innerHTML = anno.map(function (a) { return '<li>' + a + '</li>'; }).join('')
+      || '<li>本屏为流程说明图，无独立批注。</li>';
+
+    var active = SIDE_ACTIVE[id];
+    var body = s.innerHTML;
+    var isFlow = (id === 'flow');
+    var isLogin = (id === 'login');
+
+    if (isFlow) {
+      viewport.innerHTML = '<div class="frame" style="grid-template-columns:1fr">' +
+        '<div class="aframe-main"><div class="aframe-body">' + body + '</div></div></div>';
+    } else {
+      viewport.innerHTML =
+        '<div class="frame">' +
+          '<aside class="aframe-side">' +
+            '<div style="font-weight:600;color:var(--ink);font-size:11.5px;padding:2px 6px 6px">CrossBorder AI Hub</div>' +
+            (isLogin ? '<div class="it on">登录</div>' : appSide(active)) +
+          '</aside>' +
+          '<div class="aframe-main">' +
+            '<div class="aframe-top">' +
+              '<div class="crumb">' + (s.dataset.crumb || '') + '</div>' +
+              '<div class="sp"></div>' +
+              '<span class="pill mock">MOCK 数据</span>' +
+              '<span class="pill">示例跨境电商有限公司</span>' +
+              '<span class="avatar">管</span>' +
+            '</div>' +
+            '<div class="aframe-body">' + body + '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    stageEl.classList.toggle('annot-on', annoToggle.checked);
+
+    // 重绘 SVG 内的 <text> 使用继承字体
+    viewport.querySelectorAll('svg text').forEach(function (t) {
+      t.style.fontFamily = 'inherit';
+    });
+
+    nav.querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.go === id);
+    });
+    document.querySelector('.stage').scrollTop = 0;
+  }
+
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-go]');
+    if (!b) return;
+    render(b.dataset.go);
+  });
+
+  annoToggle.addEventListener('change', function () {
+    stageEl.classList.toggle('annot-on', annoToggle.checked);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var i = order.indexOf(current);
+    var next = e.key === 'ArrowRight' ? i + 1 : i - 1;
+    if (next >= 0 && next < order.length) render(order[next]);
+  });
+
+  render('flow');
+})();
+</script>
+</body>
+</html>

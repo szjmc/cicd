@@ -1,0 +1,44 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Noto Sans CJK SC
+package 接入层 {
+[选品工作界面\n证据 / 审批 / 运行轨迹] as UI
+}
+package 网关鉴权路由层 {
+[受控 API\n鉴权 / 租户 / 幂等] as API
+}
+package 工作流调度层 {
+[Supervisor\n路由 / 并行汇合] as SUP
+[Checkpoint\n暂停 / 恢复] as CP
+}
+package "7个Agent执行层：选品内部专家（规划）" {
+[市场研究专家] as M
+[成本专家] as C
+[风险合规专家] as R
+[证据与建议汇总] as SUM
+}
+package "数据持久&向量知识库层" {
+database "证据快照 / 血缘 / 结果" as DB
+database "授权知识库（可选）" as KB
+}
+UI --> API
+API --> SUP
+SUP --> M : 分发
+SUP --> C : 分发
+SUP --> R : 分发
+M --> SUM
+C --> SUM
+R --> SUM
+SUM --> CP : 等待人工确认
+CP --> UI : 显示待审 / 失败
+M --> DB
+C --> DB
+R --> DB
+R ..> KB : 可选，需鉴权
+note bottom
+全部为规划：需设计独立 DB 会话、超时、部分失败、
+授权与数据来源；不代表已经实现或已获业务批准。
+其余六个 Agent 不是上述内部专家。
+end note
+@enduml

@@ -1,0 +1,25 @@
+<flow-definition plugin="workflow-job">
+  <description>CrossBorder AI Hub</description>
+  <properties>
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <hudson.model.StringParameterDefinition><name>HARBOR</name><defaultValue>8.138.91.45</defaultValue></hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition><name>GITOPS_URL</name><defaultValue>https://gitee.com/San_gitee/cicd-gitops.git</defaultValue></hudson.model.StringParameterDefinition>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+  </properties>
+  <definition class="org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition" plugin="workflow-cps">
+    <scm class="hudson.plugins.git.GitSCM" plugin="git">
+      <configVersion>2</configVersion>
+      <userRemoteConfigs><hudson.plugins.git.UserRemoteConfig>
+        <url>https://gitee.com/San_gitee/cicd-app.git</url>
+        <credentialsId>gitee-source-read</credentialsId>
+      </hudson.plugins.git.UserRemoteConfig></userRemoteConfigs>
+      <branches><hudson.plugins.git.BranchSpec><name>*/main</name></hudson.plugins.git.BranchSpec></branches>
+      <extensions/>
+    </scm>
+    <scriptPath>release/Jenkinsfile.hub</scriptPath>
+    <lightweight>false</lightweight>
+  </definition>
+  <disabled>false</disabled>
+</flow-definition>

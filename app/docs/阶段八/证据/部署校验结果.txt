@@ -1,0 +1,48 @@
+PASS 找到 docker-compose.yml
+
+--- docker-compose.yml ----------------------------------------
+PASS compose: YAML 可解析
+PASS compose: 8 个服务齐全
+PASS compose: depends_on 引用都存在
+PASS compose: service_healthy 目标都有 healthcheck
+PASS compose: 数据面服务未映射宿主端口
+PASS compose: backend 发布 8000
+PASS compose: frontend 发布 8080->80
+PASS compose: build 上下文都有 Dockerfile
+PASS compose: 每个服务都有 restart 策略
+PASS compose: 自建镜像的环境变量名都存在于 Settings
+PASS compose: 容器间不通过 localhost 连接
+PASS compose: worker 启动前执行 alembic upgrade head
+PASS compose: worker 等待 db healthy
+PASS compose: worker 配置了 WORKER_STALE_SECONDS
+PASS compose: 具名卷覆盖 PG/Redis/etcd/MinIO/Milvus/uploads
+PASS compose: 没有定义未挂载的卷
+PASS compose: 口令/密钥均可被 env 覆盖
+WARN compose: 生产前必须替换默认口令与 SECRET_KEY :: 当前默认值为开发用兜底
+
+--- Dockerfile ------------------------------------------------
+PASS backend Dockerfile: HEALTHCHECK 打 /api/v1/health
+PASS backend Dockerfile: 启动先跑迁移
+PASS backend Dockerfile: 监听 0.0.0.0
+PASS backend Dockerfile: EXPOSE 8000
+PASS backend Dockerfile: 带 PostgreSQL 驱动
+WARN backend Dockerfile: 以非 root 运行 :: 容器内以 root 运行（已知限制，见阶段八报告）
+PASS frontend Dockerfile: 产物由 nginx 提供
+PASS frontend Dockerfile: 引用的 npm script 都存在
+PASS frontend: 存在 package-lock.json（npm ci 需要）
+PASS frontend nginx: /api 反代到 backend:8000
+PASS frontend nginx: SPA history 回退
+
+--- alembic 迁移链 -----------------------------------------------
+PASS alembic: 只有一个 head
+PASS alembic: offline 生成 PostgreSQL DDL
+PASS alembic: DDL 表集合 == ORM 表集合
+      （DDL 86 张表 / ORM 86 张表）
+PASS alembic: DDL 无悬空 ALTER/INDEX 引用
+PASS alembic: 每张表都有主键
+PASS alembic: 空库 upgrade head 可达（PostgreSQL）
+
+====================================================================
+部署静态校验：34 PASS / 2 WARN / 0 FAIL
+  WARN compose: 生产前必须替换默认口令与 SECRET_KEY :: 当前默认值为开发用兜底
+  WARN backend Dockerfile: 以非 root 运行 :: 容器内以 root 运行（已知限制，见阶段八报告）

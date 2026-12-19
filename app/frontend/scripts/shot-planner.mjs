@@ -1,0 +1,23 @@
+import { chromium } from 'playwright'
+const BASE = process.argv[2] || 'http://127.0.0.1:5173'
+const browser = await chromium.launch()
+const page = await browser.newPage({ viewport: { width: 1600, height: 1200 } })
+await page.goto(BASE + '/login', { waitUntil: 'networkidle' })
+await page.fill('input[placeholder="admin"]', 'admin')
+await page.fill('input[type="password"]', 'admin123456')
+await page.click('button:has-text("登 录")')
+await page.waitForURL(BASE + '/', { timeout: 20000 })
+await page.goto(BASE + '/replenishment/planner', { waitUntil: 'networkidle' })
+await page.waitForTimeout(1200)
+// 选第一个 SKU 并试算（SMART）
+await page.click('.cb-card:has-text("批量试算") .el-select')
+await page.waitForTimeout(500)
+await page.click('.el-select-dropdown__item >> nth=0')
+await page.keyboard.press('Escape')
+await page.waitForTimeout(300)
+await page.click('button:has-text("试算")')
+await page.waitForTimeout(2500)
+await page.screenshot({ path: 'scripts/shot-planner.png' })
+const body = await page.innerText('body')
+console.log('preview rendered:', /D_prot/.test(body) && /安全库存|保护期/.test(body))
+await browser.close()

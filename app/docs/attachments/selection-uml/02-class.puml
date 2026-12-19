@@ -1,0 +1,110 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Noto Sans CJK SC
+skinparam classAttributeIconSize 0
+package "接入层" {
+class "Index.vue" as UI {
++select(row)
++analyze()
+}
+}
+package "网关鉴权路由层" {
+class "Agents API" as API {
++run_agent(agent_id, payload)
++run_detail(run_id)
+}
+}
+package "工作流调度层" {
+class AgentGraphRunner {
++run(payload)
+-_guard(state)
+-_plan(state)
+-_next_node(state)
+}
+class RunRecorder {
++start()
++message()
++skill()
++finish()
+}
+}
+package "7个Agent执行层：选品" {
+class ProductSelectionAgent {
++agent_id
++run(ctx,payload)
+}
+class SelectionAnalyzeSkill {
++execute(ctx,params)
+}
+class ProductSelectionService {
++get(profile_id)
++analyze(profile_id,weights)
++review(profile_id,decision,comment)
++decide(profile_id,decision,reason)
+}
+class Calculators <<domain service>> {
++calculate_profit(input)
++calculate_score(...)
+}
+}
+package "数据持久&向量知识库层" {
+class ProductResearchProfile <<entity>> {
++id : int
++org_id : int
++status : string
+}
+class ProductResearchSource <<entity>> {
++profile_id : int
++payload : JSON
+}
+class ProductWeeklyFact <<entity>> {
++profile_id : int
++currency : string
++net_revenue : decimal
+}
+class ProductSelectionResult <<entity>> {
++profile_id : int
++total_score : float
++recommendation : string
+}
+class ProductReview <<entity>> {
++profile_id : int
++decision : string
+}
+class ProductTestDecision <<entity>> {
++profile_id : int
++decision : string
+}
+class AgentRun <<entity>> {
++id : int
++status : string
+}
+class AgentMessage <<entity>> {
++run_id : int
+}
+class SkillExecution <<entity>> {
++run_id : int
++skill_id : string
+}
+}
+UI --> API : HTTP
+API --> ProductSelectionAgent : run
+ProductSelectionAgent ..> AgentGraphRunner : 创建
+AgentGraphRunner --> RunRecorder : 记录
+AgentGraphRunner ..> SelectionAnalyzeSkill : invoke_skill
+SelectionAnalyzeSkill ..> ProductSelectionService : 调用
+ProductSelectionService ..> Calculators : 计算
+ProductSelectionService ..> ProductResearchProfile : 查询
+ProductResearchProfile "1" -- "0..*" ProductResearchSource : profile_id
+ProductResearchProfile "1" -- "0..*" ProductWeeklyFact : profile_id
+ProductResearchProfile "1" -- "0..*" ProductSelectionResult : profile_id
+ProductResearchProfile "1" -- "0..*" ProductReview : profile_id
+ProductResearchProfile "1" -- "0..*" ProductTestDecision : profile_id
+AgentRun "1" -- "0..*" AgentMessage : run_id
+AgentRun "1" -- "0..*" SkillExecution : run_id
+RunRecorder ..> AgentRun
+note bottom of ProductSelectionService
+服务内显式使用 SQLAlchemy Session；
+当前没有独立 Repository 类。
+end note
+@enduml

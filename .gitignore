@@ -1,0 +1,11 @@
+.env
+*.pem
+*.key
+*.tar.gz
+*.sha256
+laptop/config/local.ps1
+**/config/*.env
+.runtime/
+build-server/vendor/
+control-server/vendor/
+*.crt

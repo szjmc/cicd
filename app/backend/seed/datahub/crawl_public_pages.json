@@ -1,0 +1,61 @@
+{
+  "site": "公开商品页（演示快照）",
+  "pages": [
+    {
+      "url": "https://shop.example.com/item/8801",
+      "http_status": 200,
+      "source_time": "2026-11-14T10:20:00",
+      "raw": {
+        "标题原文": "折叠收纳箱 55L 加固款-米白",
+        "价格原文": "$21.99",
+        "评分原文": "4.6 out of 5"
+      },
+      "parsed": {
+        "title": "折叠收纳箱 55L 加固款-米白",
+        "brand": "HomeNest",
+        "model": "HN-55B",
+        "price": 21.99,
+        "currency": "USD",
+        "rating": 4.6
+      },
+      "quality_flags": {
+        "parsed_ok": true
+      },
+      "note": "robots 允许；保留页面原文值"
+    },
+    {
+      "url": "https://shop.example.com/item/8802",
+      "http_status": 200,
+      "source_time": "2026-11-14T10:22:00",
+      "raw": {
+        "标题原文": "Silicone Spatula Set of 3",
+        "价格原文": "US$9.99"
+      },
+      "parsed": {
+        "title": "Silicone Spatula Set of 3",
+        "brand": "KitchenPro",
+        "model": "KP-3S",
+        "price": 9.99,
+        "currency": "USD"
+      },
+      "quality_flags": {
+        "parsed_ok": true
+      },
+      "note": "robots 允许"
+    },
+    {
+      "url": "https://shop.example.com/item/9999",
+      "http_status": 503,
+      "source_time": "2026-11-14T10:25:00",
+      "raw": {
+        "页面": "<html>503 Service Unavailable</html>"
+      },
+      "parsed": {},
+      "quality_flags": {
+        "parsed_ok": false,
+        "http_failed": true
+      },
+      "note": "采集失败：HTTP 503，按要求进异常区，不得当成 0 值"
+    }
+  ]
+}

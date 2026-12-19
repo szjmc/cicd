@@ -1,0 +1,60 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "hub-api",
+    "annotations": {
+      "argocd.argoproj.io/sync-wave": "0"
+    }
+  },
+  "spec": {
+    "selector": {
+      "matchLabels": {
+        "app": "hub-api"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "hub-api"
+        }
+      },
+      "spec": {
+        "imagePullSecrets": [
+          {
+            "name": "harbor-pull"
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "api",
+            "image": "REPLACE",
+            "envFrom": [
+              {
+                "secretRef": {
+                  "name": "hub-env"
+                }
+              }
+            ],
+            "readinessProbe": {
+              "tcpSocket": {
+                "port": 8000
+              }
+            },
+            "command": [
+              "python",
+              "-m",
+              "uvicorn",
+              "app.main:app",
+              "--host",
+              "0.0.0.0",
+              "--port",
+              "8000"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

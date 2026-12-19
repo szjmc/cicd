@@ -1,0 +1,36 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+sqlalchemy==2.0.36
+alembic==1.14.1
+python-jose[cryptography]==3.3.0
+bcrypt==4.2.1
+python-multipart==0.0.20
+httpx==0.28.1
+redis==5.2.1
+numpy==2.2.3
+pandas==2.2.3
+scikit-learn==1.6.1
+# Forecast algorithms (阶段四): ARIMA/SARIMA + gradient boosting + optional Prophet
+statsmodels==0.15.0
+lightgbm==4.7.0
+xgboost==3.4.1
+pytest==8.3.4
+pytest-asyncio==0.25.0
+python-dotenv==1.0.1
+email-validator==2.2.0
+# Object storage (MinIO is the only production implementation)
+minio==7.2.9
+pymilvus>=2.4.10,<2.7
+# PostgreSQL driver (production default database)
+psycopg2-binary==2.9.10
+# 阶段六：Agent 运行时（每个 Agent 一个 StateGraph，节点=Skill，边=条件路由）
+langgraph==1.2.22
+# 阶段六：RAG 文档解析（PDF；旧版 .doc 明确不支持）
+pypdf==7.1.0
+# MySQL 业务主库驱动（双库模式；表归属见 app/infrastructure/database/table_ownership.py）
+PyMySQL==1.1.2
+# Amazon 本地调研 CLI（独立于数据中心回传脚本）
+curl_cffi==0.17.0
+lxml==6.1.3

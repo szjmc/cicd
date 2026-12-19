@@ -1,0 +1,31 @@
+const { chromium } = require('playwright')
+const BASE = 'http://127.0.0.1:5180', OUT = '/home/user/shots'
+async function main() {
+  const b = await chromium.launch()
+  const p = await b.newPage({ viewport: { width: 1680, height: 1050 } })
+  const errs = []; const fails = []
+  p.on('pageerror', (e) => errs.push(e.message.slice(0, 150)))
+  p.on('response', (r) => { if (r.url().includes('/api/v1/') && r.status() >= 400) fails.push(r.status() + ' ' + r.url().split('/api/v1')[1]) })
+  await p.goto(BASE + '/login', { waitUntil: 'networkidle' })
+  await p.getByPlaceholder(/^admin$/).fill('admin'); await p.fill('input[type="password"]', 'admin123456')
+  await p.getByRole('button', { name: '登 录' }).click()
+  await p.waitForURL((u) => !u.pathname.includes('/login'), { timeout: 20000 }).catch(() => {})
+  await p.goto(BASE + '/product-selection/workbench', { waitUntil: 'networkidle' })
+  await p.waitForTimeout(2000)
+  await p.locator('.tab', { hasText: '待确认' }).click()
+  await p.waitForTimeout(1500)
+  await p.screenshot({ path: OUT + '/workbench-pending.png', fullPage: true })
+  await p.locator('.tab', { hasText: '已排除' }).click()
+  await p.waitForTimeout(1500)
+  await p.screenshot({ path: OUT + '/workbench-excluded.png', fullPage: true })
+  // 待确认区的第一个商品详情 → 待确认与决策页签
+  await p.locator('.card').first().click()
+  await p.waitForTimeout(1500)
+  await p.getByRole('tab', { name: /待确认与决策/ }).first().click()
+  await p.waitForTimeout(800)
+  await p.screenshot({ path: OUT + '/workbench-detail-decision.png' })
+  const txt = await p.locator('.el-drawer__body').innerText().catch(() => '')
+  await b.close()
+  console.log(JSON.stringify({ errs, fails: [...new Set(fails)], drawer: txt.slice(0, 300) }, null, 2))
+}
+main().catch(e => { console.error('FAIL', e.message); process.exit(1) })

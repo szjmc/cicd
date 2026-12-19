@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+actor 选品用户 as U
+package 接入层 { component "选品页面" as UI }
+package 网关鉴权路由层 { component "FastAPI / 权限 / org_id" as API }
+package 工作流调度层 { component "LangGraph guard-plan-route" as G }
+package "7个Agent执行层" { component "选品 Agent + selection.analyze" as A }
+package "数据持久&向量知识库层" { database "研究事实、结果及运行记录" as DB }
+U --> UI
+UI --> API
+API --> G : Agent 入口
+G --> A
+A --> DB
+API --> A : 业务直连 analyze
+A --> UI : 业务结果或失败沿调用链返回
+@enduml

@@ -1,0 +1,45 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "generateName": "hub-migrate-",
+    "namespace": "demo"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "hub-migration"
+        }
+      },
+      "spec": {
+        "imagePullSecrets": [
+          {
+            "name": "harbor-pull"
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "migration",
+            "image": "REPLACE",
+            "envFrom": [
+              {
+                "secretRef": {
+                  "name": "hub-env"
+                }
+              }
+            ],
+            "command": [
+              "alembic",
+              "upgrade",
+              "head"
+            ]
+          }
+        ],
+        "restartPolicy": "Never"
+      }
+    }
+  }
+}

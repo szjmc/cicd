@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: argocd-deployer
+  namespace: demo
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: argocd-deployer
+  namespace: demo
+rules:
+  # 只在 demo 命名空间内授权，以便 Argo 缓存资源、观察健康状态。
+  # 不授予 ClusterRole/集群资源权限；该凭据可读取 demo 内的 Secret。
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: ["*"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: argocd-deployer
+  namespace: demo
+subjects:
+  - kind: ServiceAccount
+    name: argocd-deployer
+    namespace: demo
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: argocd-deployer
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: argocd-deployer-token
+  namespace: demo
+  annotations:
+    kubernetes.io/service-account.name: argocd-deployer
+type: kubernetes.io/service-account-token

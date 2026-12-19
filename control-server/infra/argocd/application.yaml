@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: laptop
+  namespace: argocd
+spec:
+  sourceRepos: ["https://gitee.com/YOUR_OWNER/YOUR_GITOPS.git"]
+  destinations:
+    - server: https://K3S_API_DOMAIN:443
+      namespace: demo
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ConfigMap
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo
+  namespace: argocd
+spec:
+  project: laptop
+  source:
+    repoURL: https://gitee.com/YOUR_OWNER/YOUR_GITOPS.git
+    targetRevision: main
+    path: apps/demo
+  destination:
+    server: https://K3S_API_DOMAIN:443
+    namespace: demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    retry:
+      limit: 3
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 2m

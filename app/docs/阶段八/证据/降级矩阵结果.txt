@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/user/backend/scripts/probe_degradation.py", line 250, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/user/backend/scripts/probe_degradation.py", line 163, in main
+    _prepare_probe_db(PROBE_URL)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/backend/scripts/probe_degradation.py", line 63, in _prepare_probe_db
+    raise RuntimeError(f"准备探针库失败: {' '.join(argv)}\n{proc.stderr[-800:]}")
+RuntimeError: 准备探针库失败: /usr/local/bin/python3 /home/user/backend/scripts/seed.py
+1192, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.IntegrityError: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "ix_organizations_code"
+DETAIL:  Key (code)=(DEMO_ORG) already exists.
+
+[SQL: INSERT INTO organizations (name, code, is_active, created_at, updated_at) VALUES (%(name)s, %(code)s, %(is_active)s, %(created_at)s, %(updated_at)s) RETURNING organizations.id]
+[parameters: {'name': '示例跨境电商有限公司', 'code': 'DEMO_ORG', 'is_active': True, 'created_at': datetime.datetime(2026, 11, 18, 7, 59, 54, 361453, tzinfo=datetime.timezone.utc), 'updated_at': datetime.datetime(2026, 11, 18, 7, 59, 54, 361459, tzinfo=datetime.timezone.utc)}]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+

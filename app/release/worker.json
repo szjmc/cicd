@@ -1,0 +1,53 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "hub-worker",
+    "annotations": {
+      "argocd.argoproj.io/sync-wave": "1"
+    }
+  },
+  "spec": {
+    "selector": {
+      "matchLabels": {
+        "app": "hub-worker"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "hub-worker"
+        }
+      },
+      "spec": {
+        "imagePullSecrets": [
+          {
+            "name": "harbor-pull"
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "worker",
+            "image": "REPLACE",
+            "envFrom": [
+              {
+                "secretRef": {
+                  "name": "hub-env"
+                }
+              }
+            ],
+            "command": [
+              "python",
+              "-m",
+              "scripts.run_worker"
+            ]
+          }
+        ]
+      }
+    },
+    "strategy": {
+      "type": "Recreate"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+name: cicd
+services:
+  jenkins:
+    image: jenkins/jenkins:lts-jdk21
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18080:8080"
+    environment:
+      JAVA_OPTS: -Xms256m -Xmx1024m
+    group_add:
+      - "${DOCKER_GID:?required}"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc/docker/certs.d:/etc/docker/certs.d:ro
+      - ./docker:/usr/local/bin/docker:ro
+      - ./docker-buildx:/usr/local/lib/docker/cli-plugins/docker-buildx:ro
+      - ./jq:/usr/local/bin/jq:ro
+      - ./plugins:/usr/share/jenkins/ref/plugins:ro
+    mem_limit: 2g
+    cpus: 1.5
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  jenkins_home:

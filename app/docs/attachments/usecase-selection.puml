@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+actor "选品人员" as O
+actor "评审人员" as R
+rectangle "选品研究评分边界" {
+ usecase "维护档案、来源、周事实" as U1
+ usecase "执行评分" as U2
+ usecase "检查权限和组织" as U3
+ usecase "检查事实与币种" as U4
+ usecase "查看缺数/未知成本" as U5
+ usecase "人工评审" as U6
+ usecase "查看运行记录" as U7
+}
+O --> U1
+O --> U2
+O --> U7
+R --> U6
+U2 ..> U3 : <<include>>
+U2 ..> U4 : <<include>>
+U5 ..> U2 : <<extend>>
+@enduml

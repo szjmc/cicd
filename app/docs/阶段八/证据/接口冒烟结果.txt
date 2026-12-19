@@ -1,0 +1,176 @@
+PASS health
+PASS login admin
+PASS me permissions
+PASS refresh token
+PASS RBAC viewer denied dashboard:manage
+PASS org isolation (org2 sees no org1 orders)
+PASS products list
+PASS product create
+PASS product update
+PASS product soft delete
+PASS skus list
+PASS orders list
+PASS inventory list
+PASS bi ask: 今天的销售额是多少？
+PASS bi ask: 最近30天销量最高的商品有哪些？
+PASS bi ask: 哪个平台订单量最高？
+PASS bi ask: 哪些SKU库存不足？
+PASS bi ask: 最近一周销售趋势如何？
+PASS bi org filter enforced
+PASS bi sql logs (authorized)
+PASS bi unknown question handled without fabricating
+PASS dashboard save cards
+PASS dashboard publish snapshot
+PASS dashboard display runs cards
+PASS dashboard NL plan
+PASS cs ingest + draft
+PASS cs order verification
+PASS cs send status UNKNOWN (no connector)
+PASS cs translate
+PASS cs knowledge RAG search
+PASS cs ticket created pending approval
+PASS cs ticket self-approval blocked
+PASS cs ticket approved by another user
+PASS cs stats
+PASS selection analyze with score
+PASS selection flags MOCK data
+PASS profit calc refuses unknown cost
+PASS selection review
+PASS selection decision
+PASS forecast models listed with executable flag
+PASS forecast sku history
+PASS forecast run SUCCESS
+PASS forecast metrics present
+PASS legacy forecast run executes lightgbm for real
+PASS missing optional dependency fails loudly
+PASS replenishment smart preview uses forecast
+PASS replenishment submit
+PASS replenishment idempotency dedupe
+PASS replenishment self-approval blocked
+PASS replenishment approved by other user
+PASS replenishment APPROVED->EXECUTING
+PASS replenishment PURCHASE_ORDERED with evidence
+PASS replenishment inspection
+PASS replenishment shipped
+PASS replenishment AI note is text-only+mock flagged
+PASS content sales points
+PASS content listing generated
+PASS content listing not marked published
+PASS content image file really exists
+PASS content asset downloadable
+PASS file access blocked across orgs
+PASS content compliance check
+PASS content human review
+PASS content video unconfigured surfaced
+PASS task created
+PASS task finished
+PASS task logs stored
+PASS 7 agents registered
+PASS skills registered
+PASS service status reports MOCK llm
+PASS storage status reachable
+PASS storage mode disclosed
+PASS storage non-production disclosed
+PASS storage buckets ensured
+PASS storage upload committed
+PASS storage hash matches
+PASS storage hash verified in backend
+PASS storage content roundtrip
+PASS storage presigned url issued
+PASS storage list
+PASS storage rejects bad extension
+PASS storage org isolation enforced
+PASS storage delete soft state
+PASS warehouses seeded
+PASS warehouse create
+PASS warehouse duplicate rejected
+PASS suppliers seeded
+PASS supplier create
+PASS supplier update lead time
+PASS supplier sku link
+PASS order sync inserts
+PASS order sync idempotent
+PASS order sync refuses unconfigured platform
+PASS order sync logs listed
+PASS mock platform sync labelled MOCK
+PASS daily sales aggregated
+PASS daily sales quality flags honest
+PASS daily sales rows queryable
+PASS sales data quality report
+PASS sales series per sku
+PASS orders carry version + data_source
+PASS content image stored in object storage
+PASS content asset object committed in cbh-content
+PASS 16 forecast algorithms registered
+PASS prophet correctly reported unavailable
+PASS forecast sku catalogue has daily sales
+PASS demand profile computed from real series
+PASS quality report accompanies profile
+PASS forecast task returns immediately (async)
+PASS forecast task finishes SUCCESS
+PASS forecast persists horizon results
+PASS forecast records selection reason
+PASS forecast records data/feature versions
+PASS backtests persisted per candidate
+PASS forecast intervals carry method + coverage
+PASS no negative forecasts
+PASS evaluations recorded with status
+PASS rerun reproduces identical forecast
+PASS model trained and registered as DRAFT
+PASS model artifact stored in cbh-models only
+PASS model version published
+PASS artifact loads only after hash verification
+PASS loaded model predicts 7 non-negative days
+PASS unavailable algorithm rejected
+PASS replenishment rules upsert
+PASS replenishment rules listed
+PASS replenishment NORMAL preview flagged as AVG_FALLBACK
+PASS replenishment SMART preview uses forecast contract
+PASS replenishment preview exposes SS/ROP/S/formula fields
+PASS replenishment SMART without valid forecast -> FORECAST_REQUIRED
+PASS replenishment task created READY_FOR_REVIEW
+PASS replenishment task idempotent
+PASS replenishment self-approval -> 403
+PASS replenishment approved by a different user
+PASS replenishment transition rejects illegal jump
+PASS replenishment PURCHASE_ORDERED requires evidence
+PASS replenishment PURCHASE_ORDERED with evidence
+PASS replenishment snapshots per stage
+PASS replenishment snapshot reproducible
+PASS replenishment task list paginated
+PASS replenishment overview aggregates statuses
+PASS seven agent graphs exposed
+PASS every graph is langgraph
+PASS graphs declare skill nodes
+PASS agent run executes via graph
+PASS run records nodes executed
+PASS run no format
+PASS run keeps legacy keys
+PASS bi answer still real data
+PASS cs draft through graph
+PASS cs draft needs human confirm
+PASS unknown action rejected
+PASS run detail readable
+PASS run messages persisted
+PASS skill executions persisted
+PASS run list paginated
+PASS default knowledge base exists
+PASS policy file uploaded
+PASS document parsed and chunked
+PASS document parser recorded
+PASS rag search hits indexed chunk
+PASS rag hits carry score
+PASS rag provider marked non-production
+PASS rag fact check passes for policy text
+PASS rag fact check flags unknown order
+PASS knowledge stats aggregated
+PASS document chunks readable
+PASS document soft deleted
+PASS outbox stats available
+PASS outbox drain processes events
+PASS outbox has committed events
+PASS service status exposes storage
+PASS service status exposes readonly db
+PASS audit logs recorded
+
+174/174 checks passed

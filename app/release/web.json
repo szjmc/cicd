@@ -1,0 +1,46 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "hub-web",
+    "annotations": {
+      "argocd.argoproj.io/sync-wave": "1"
+    }
+  },
+  "spec": {
+    "selector": {
+      "matchLabels": {
+        "app": "hub-web"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "hub-web"
+        }
+      },
+      "spec": {
+        "imagePullSecrets": [
+          {
+            "name": "harbor-pull"
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "web",
+            "image": "REPLACE",
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/",
+                "port": 80
+              },
+              "timeoutSeconds": 5,
+              "periodSeconds": 10
+            }
+          }
+        ]
+      }
+    }
+  }
+}

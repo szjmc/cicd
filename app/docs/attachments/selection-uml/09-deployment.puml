@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Noto Sans CJK SC
+node "用户环境（接入层）" {
+artifact "浏览器" as browser
+}
+node "容器 / 网关（网关鉴权路由层）" {
+node "Nginx / 前端容器" as nginx
+}
+node "后端容器（工作流调度层）" {
+component "FastAPI + LangGraph" as app
+}
+node "后端进程（7个Agent执行层）" {
+component "选品 Agent / Skill / Service" as select
+}
+node "数据持久&向量知识库层" {
+ database "PostgreSQL\n单库或分析库" as pg
+ database "MySQL\n双库业务主库" as mysql
+ database "向量知识库\n选品评分路径不调用" as vect
+}
+browser --> nginx : HTTPS / HTTP（按部署）
+nginx --> app : /api/v1
+app --> select
+select --> pg : 单库模式
+select ..> mysql : 双库模式业务数据
+note bottom
+部署为逻辑示意。Nginx/TLS、双库启用及生产拓扑依环境确认；
+当前评分路径不调用向量库，不代表所有 Agent 均不使用。
+end note
+@enduml

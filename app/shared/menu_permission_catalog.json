@@ -1,0 +1,1162 @@
+{
+  "groups": [
+    {
+      "name": "工作台",
+      "items": [
+        {
+          "path": "/",
+          "title": "经营总览",
+          "icon": "Odometer",
+          "apiPermission": null,
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "全球数据中心",
+      "items": [
+        {
+          "path": "/data-hub/overview",
+          "title": "数据中心总览",
+          "icon": "Odometer",
+          "apiPermission": "datahub:view",
+          "actions": []
+        },
+        {
+          "path": "/data-hub/pool-outside",
+          "title": "国外数据池",
+          "icon": "Place",
+          "apiPermission": "datahub:view",
+          "actions": [
+            {
+              "key": "manage-pool",
+              "label": "维护数据池与来源",
+              "apiPermission": "datahub:pool:manage"
+            }
+          ]
+        },
+        {
+          "path": "/data-hub/pool-domestic",
+          "title": "国内数据池",
+          "icon": "HomeFilled",
+          "apiPermission": "datahub:view",
+          "actions": [
+            {
+              "key": "manage-pool",
+              "label": "维护数据池与来源",
+              "apiPermission": "datahub:pool:manage"
+            }
+          ]
+        },
+        {
+          "path": "/data-hub/datasets",
+          "title": "数据集与版本",
+          "icon": "Collection",
+          "apiPermission": "datahub:view",
+          "actions": [
+            {
+              "key": "manage-datasets",
+              "label": "维护数据集与版本",
+              "apiPermission": "datahub:dataset:manage"
+            },
+            {
+              "key": "manage-pool",
+              "label": "维护数据池与来源",
+              "apiPermission": "datahub:pool:manage"
+            }
+          ]
+        },
+        {
+          "path": "/data-hub/import",
+          "title": "文件导入",
+          "icon": "UploadFilled",
+          "apiPermission": "datahub:view",
+          "actions": [
+            {
+              "key": "run-import",
+              "label": "执行文件导入",
+              "apiPermission": "datahub:import:run"
+            },
+            {
+              "key": "upload-file",
+              "label": "上传文件",
+              "apiPermission": "file:upload"
+            },
+            {
+              "key": "map-import",
+              "label": "维护导入映射",
+              "apiPermission": "datahub:import:run"
+            }
+          ]
+        },
+        {
+          "path": "/data-hub/connectors",
+          "title": "API 连接器",
+          "icon": "Connection",
+          "apiPermission": "datahub:view",
+          "actions": [
+            {
+              "key": "manage-connectors",
+              "label": "维护 API/库连接器",
+              "apiPermission": "datahub:connector:manage"
+            }
+          ]
+        },
+        {
+          "path": "/data-hub/crawl",
+          "title": "爬虫采集",
+          "icon": "Monitor",
+          "apiPermission": "datahub:view",
+          "actions": [
+            {
+              "key": "manage-crawl",
+              "label": "维护采集任务",
+              "apiPermission": "datahub:crawl:manage"
+            },
+            {
+              "key": "create-crawl-task",
+              "label": "新建采集任务",
+              "apiPermission": "datahub:crawl:manage"
+            },
+            {
+              "key": "run-crawl-task",
+              "label": "执行采集任务",
+              "apiPermission": "datahub:crawl:manage"
+            },
+            {
+              "key": "import-crawl-results",
+              "label": "将已采集结果导入数据池",
+              "apiPermission": "datahub:dataset:manage"
+            }
+          ]
+        },
+        {
+          "path": "/data-hub/enterprise-db",
+          "title": "企业库连接",
+          "icon": "Coin",
+          "apiPermission": "datahub:view",
+          "actions": [
+            {
+              "key": "manage-enterprise-connection",
+              "label": "维护企业库连接",
+              "apiPermission": "datahub:connector:manage"
+            }
+          ]
+        },
+        {
+          "path": "/data-hub/standards",
+          "title": "数据标准",
+          "icon": "SetUp",
+          "apiPermission": "datahub:view",
+          "actions": [
+            {
+              "key": "manage-standards",
+              "label": "维护数据标准",
+              "apiPermission": "datahub:standard:manage"
+            }
+          ]
+        },
+        {
+          "path": "/data-hub/cleaning",
+          "title": "数据清洗",
+          "icon": "MagicStick",
+          "apiPermission": "datahub:view",
+          "actions": [
+            {
+              "key": "manage-cleaning",
+              "label": "维护清洗规则",
+              "apiPermission": "datahub:standard:manage"
+            },
+            {
+              "key": "fix-quality",
+              "label": "修正数据异常",
+              "apiPermission": "datahub:quality:fix"
+            }
+          ]
+        },
+        {
+          "path": "/data-hub/products",
+          "title": "商品资产",
+          "icon": "Goods",
+          "apiPermission": "datahub:view",
+          "actions": [
+            {
+              "key": "confirm-identity",
+              "label": "确认同款匹配",
+              "apiPermission": "datahub:identity:confirm"
+            }
+          ]
+        },
+        {
+          "path": "/data-hub/quality",
+          "title": "数据质量",
+          "icon": "DataAnalysis",
+          "apiPermission": "datahub:quality:view",
+          "actions": [
+            {
+              "key": "fix-quality",
+              "label": "修正数据异常",
+              "apiPermission": "datahub:quality:fix"
+            }
+          ]
+        },
+        {
+          "path": "/data-hub/lineage",
+          "title": "数据血缘",
+          "icon": "Share",
+          "apiPermission": "datahub:lineage:view",
+          "actions": []
+        },
+        {
+          "path": "/data-hub/permission",
+          "title": "数据权限",
+          "icon": "Lock",
+          "apiPermission": "datahub:view",
+          "actions": [
+            {
+              "key": "grant-data-permission",
+              "label": "审批数据授权",
+              "apiPermission": "datahub:permission:grant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M1 智能客服",
+      "items": [
+        {
+          "path": "/customer-service/console",
+          "title": "客服工作台",
+          "icon": "Service",
+          "apiPermission": "cs:console:view",
+          "actions": [
+            {
+              "key": "send-message",
+              "label": "发送客服消息",
+              "apiPermission": "cs:message:send"
+            },
+            {
+              "key": "use-customer-agent",
+              "label": "使用智能客服 Agent",
+              "apiPermission": "agent:customer_service"
+            }
+          ]
+        },
+        {
+          "path": "/customer-service/knowledge",
+          "title": "商品知识库",
+          "icon": "Reading",
+          "apiPermission": "cs:console:view",
+          "actions": [
+            {
+              "key": "manage-knowledge",
+              "label": "维护商品知识库",
+              "apiPermission": "cs:knowledge:manage"
+            }
+          ]
+        },
+        {
+          "path": "/customer-service/tickets",
+          "title": "售后工单与统计",
+          "icon": "Tickets",
+          "apiPermission": "cs:console:view",
+          "actions": [
+            {
+              "key": "create-ticket",
+              "label": "创建售后工单",
+              "apiPermission": "cs:ticket:create"
+            },
+            {
+              "key": "approve-ticket",
+              "label": "审批售后工单",
+              "apiPermission": "cs:ticket:approve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M2 智能 BI",
+      "items": [
+        {
+          "path": "/dashboards",
+          "title": "驾驶舱列表",
+          "icon": "DataBoard",
+          "apiPermission": "dashboard:view",
+          "actions": [
+            {
+              "key": "manage-dashboard",
+              "label": "创建/编辑驾驶舱",
+              "apiPermission": "dashboard:manage"
+            },
+            {
+              "key": "publish-dashboard",
+              "label": "发布驾驶舱",
+              "apiPermission": "dashboard:publish"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M3 智能问数",
+      "items": [
+        {
+          "path": "/bi/ask",
+          "title": "智能问数",
+          "icon": "ChatDotRound",
+          "apiPermission": "bi:query:view",
+          "actions": [
+            {
+              "key": "view-sql-trace",
+              "label": "查看 SQL 查询追踪",
+              "apiPermission": "bi:query:sql"
+            }
+          ]
+        },
+        {
+          "path": "/bi/sql-logs",
+          "title": "查询追踪",
+          "icon": "Document",
+          "apiPermission": "bi:query:sql",
+          "actions": []
+        },
+        {
+          "path": "/bi/metrics",
+          "title": "指标与接入",
+          "icon": "Odometer",
+          "apiPermission": "bi:query:view",
+          "actions": [
+            {
+              "key": "manage-metrics",
+              "label": "维护指标、绑定与模拟配置",
+              "apiPermission": "bi:query:manage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M4 商品选品",
+      "items": [
+        {
+          "path": "/product-selection/workbench",
+          "title": "选品工作台",
+          "icon": "Grid",
+          "apiPermission": "product:view",
+          "actions": [
+            {
+              "key": "manage-selection",
+              "label": "执行选品分析与维护",
+              "apiPermission": "selection:manage"
+            },
+            {
+              "key": "review-selection",
+              "label": "评审选品结果",
+              "apiPermission": "selection:review"
+            },
+            {
+              "key": "use-selection-agent",
+              "label": "使用选品 Agent",
+              "apiPermission": "agent:selection"
+            }
+          ]
+        },
+        {
+          "path": "/product-selection/competitors",
+          "title": "竞品分析",
+          "icon": "DataLine",
+          "apiPermission": "product:view",
+          "actions": []
+        },
+        {
+          "path": "/product-selection/env",
+          "title": "动态经营环境",
+          "icon": "TrendCharts",
+          "apiPermission": "product:view",
+          "actions": [
+            {
+              "key": "view-risk-events",
+              "label": "查看风险事件",
+              "apiPermission": "risk:event:view"
+            },
+            {
+              "key": "submit-risk-events",
+              "label": "提交风险事件",
+              "apiPermission": "risk:event:submit"
+            },
+            {
+              "key": "approve-risk-events",
+              "label": "审批风险事件",
+              "apiPermission": "risk:event:approve"
+            },
+            {
+              "key": "manage-credibility",
+              "label": "配置可信度阈值",
+              "apiPermission": "risk:credibility:manage"
+            },
+            {
+              "key": "manage-env-strategies",
+              "label": "维护经营策略",
+              "apiPermission": "product:manage"
+            },
+            {
+              "key": "approve-env-strategies",
+              "label": "审批经营策略",
+              "apiPermission": "risk:event:approve"
+            }
+          ]
+        },
+        {
+          "path": "/product-selection",
+          "title": "选品分析与测款",
+          "icon": "TrendCharts",
+          "apiPermission": "product:view",
+          "actions": [
+            {
+              "key": "manage-research",
+              "label": "维护研究档案与周度事实",
+              "apiPermission": "selection:manage"
+            },
+            {
+              "key": "review-research",
+              "label": "评审研究结果",
+              "apiPermission": "selection:review"
+            }
+          ]
+        },
+        {
+          "path": "/product-selection/research",
+          "title": "研究档案",
+          "icon": "Search",
+          "apiPermission": "product:view",
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "成本与风险",
+      "items": [
+        {
+          "path": "/cost-control/credibility",
+          "title": "可信度闸门",
+          "icon": "Filter",
+          "apiPermission": "cost:snapshot:view",
+          "actions": [
+            {
+              "key": "manage-credibility",
+              "label": "配置可信度阈值",
+              "apiPermission": "risk:credibility:manage"
+            },
+            {
+              "key": "view-risk-events",
+              "label": "查看风险事件",
+              "apiPermission": "risk:event:view"
+            },
+            {
+              "key": "submit-risk-events",
+              "label": "提交风险事件",
+              "apiPermission": "risk:event:submit"
+            },
+            {
+              "key": "approve-risk-events",
+              "label": "审批风险事件",
+              "apiPermission": "risk:event:approve"
+            }
+          ]
+        },
+        {
+          "path": "/cost-control/recalc",
+          "title": "重算任务与快照",
+          "icon": "Refresh",
+          "apiPermission": "cost:snapshot:view",
+          "actions": [
+            {
+              "key": "manage-recalc",
+              "label": "管理成本重算任务",
+              "apiPermission": "cost:recalc:manage"
+            }
+          ]
+        },
+        {
+          "path": "/cost-control/duty",
+          "title": "关税规则与计税",
+          "icon": "Money",
+          "apiPermission": "cost:snapshot:view",
+          "actions": [
+            {
+              "key": "view-duty",
+              "label": "查看关税规则",
+              "apiPermission": "customs:duty:view"
+            },
+            {
+              "key": "manage-duty",
+              "label": "维护关税规则与试算",
+              "apiPermission": "customs:duty:manage"
+            },
+            {
+              "key": "save-duty-rule",
+              "label": "保存与启用关税规则",
+              "apiPermission": "customs:duty:manage"
+            }
+          ]
+        },
+        {
+          "path": "/cost-control/quotes",
+          "title": "报价偏离审核",
+          "icon": "PriceTag",
+          "apiPermission": "cost:snapshot:view",
+          "actions": [
+            {
+              "key": "view-quotes",
+              "label": "查看供应商报价",
+              "apiPermission": "procurement:quote:view"
+            },
+            {
+              "key": "review-quotes",
+              "label": "审核报价偏离",
+              "apiPermission": "procurement:quote:review"
+            }
+          ]
+        },
+        {
+          "path": "/cost-control/scenarios",
+          "title": "成本四情景",
+          "icon": "DataLine",
+          "apiPermission": "cost:snapshot:view",
+          "actions": [
+            {
+              "key": "manage-scenarios",
+              "label": "配置成本情景",
+              "apiPermission": "cost:scenario:manage"
+            }
+          ]
+        },
+        {
+          "path": "/cost-control/rd",
+          "title": "研发成本摊销",
+          "icon": "Cpu",
+          "apiPermission": "cost:snapshot:view",
+          "actions": [
+            {
+              "key": "manage-rd",
+              "label": "管理研发成本与摊销",
+              "apiPermission": "finance:rd:manage"
+            }
+          ]
+        },
+        {
+          "path": "/cost-control/fx",
+          "title": "汇率中心",
+          "icon": "Money",
+          "apiPermission": "cost:snapshot:view",
+          "actions": [
+            {
+              "key": "view-fx",
+              "label": "查看汇率",
+              "apiPermission": "finance:fx:view"
+            },
+            {
+              "key": "manage-fx",
+              "label": "维护汇率与重算",
+              "apiPermission": "finance:fx:manage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M5 销量预测",
+      "items": [
+        {
+          "path": "/sales-forecast",
+          "title": "预测工作台",
+          "icon": "TrendCharts",
+          "apiPermission": "forecast:manage",
+          "actions": [
+            {
+              "key": "use-forecast-agent",
+              "label": "使用销量预测 Agent",
+              "apiPermission": "agent:forecast"
+            },
+            {
+              "key": "run-forecast",
+              "label": "执行销量预测",
+              "apiPermission": "forecast:manage"
+            },
+            {
+              "key": "manage-forecast-models",
+              "label": "注册与维护预测模型",
+              "apiPermission": "forecast:manage"
+            },
+            {
+              "key": "collect-actuals",
+              "label": "回填实际销量",
+              "apiPermission": "forecast:manage"
+            },
+            {
+              "key": "correct-actuals",
+              "label": "修正实际销量",
+              "apiPermission": "forecast:manage"
+            }
+          ]
+        },
+        {
+          "path": "/sales-forecast/models",
+          "title": "模型管理",
+          "icon": "SetUp",
+          "apiPermission": "forecast:manage",
+          "actions": []
+        },
+        {
+          "path": "/sales-forecast/runs",
+          "title": "结果与评估",
+          "icon": "DataAnalysis",
+          "apiPermission": "forecast:manage",
+          "actions": []
+        },
+        {
+          "path": "/sales-forecast/engine",
+          "title": "预测引擎",
+          "icon": "Cpu",
+          "apiPermission": "forecast:manage",
+          "actions": [
+            {
+              "key": "use-forecast-agent",
+              "label": "使用销量预测 Agent",
+              "apiPermission": "agent:forecast"
+            },
+            {
+              "key": "run-forecast",
+              "label": "运行与复现预测任务",
+              "apiPermission": "forecast:manage"
+            },
+            {
+              "key": "train-forecast-model",
+              "label": "训练预测模型",
+              "apiPermission": "forecast:manage"
+            },
+            {
+              "key": "publish-forecast-model",
+              "label": "发布预测模型",
+              "apiPermission": "forecast:manage"
+            },
+            {
+              "key": "manage-forecast-models",
+              "label": "维护预测模型版本",
+              "apiPermission": "forecast:manage"
+            }
+          ]
+        },
+        {
+          "path": "/sales-forecast/backtests",
+          "title": "回测与对比",
+          "icon": "DataLine",
+          "apiPermission": "forecast:manage",
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "M6 智能补货",
+      "items": [
+        {
+          "path": "/replenishment",
+          "title": "补货总览",
+          "icon": "Files",
+          "apiPermission": "replenishment:manage",
+          "actions": [
+            {
+              "key": "use-replenishment-agent",
+              "label": "使用智能补货 Agent",
+              "apiPermission": "agent:replenishment"
+            },
+            {
+              "key": "run-replenishment",
+              "label": "试算与发起补货",
+              "apiPermission": "replenishment:manage"
+            },
+            {
+              "key": "fulfill-replenishment",
+              "label": "采购履约状态流转",
+              "apiPermission": "replenishment:fulfill"
+            },
+            {
+              "key": "manage-replenishment-costs",
+              "label": "维护运输成本卡",
+              "apiPermission": "replenishment:manage"
+            }
+          ]
+        },
+        {
+          "path": "/replenishment/new",
+          "title": "发起补货",
+          "icon": "Plus",
+          "apiPermission": "replenishment:manage",
+          "actions": []
+        },
+        {
+          "path": "/replenishment/plans",
+          "title": "补货计划",
+          "icon": "List",
+          "apiPermission": "replenishment:manage",
+          "actions": []
+        },
+        {
+          "path": "/replenishment/planner",
+          "title": "智能补货引擎",
+          "icon": "Cpu",
+          "apiPermission": "replenishment:manage",
+          "actions": [
+            {
+              "key": "use-replenishment-agent",
+              "label": "使用智能补货 Agent",
+              "apiPermission": "agent:replenishment"
+            },
+            {
+              "key": "run-replenishment",
+              "label": "试算与生成补货任务",
+              "apiPermission": "replenishment:manage"
+            },
+            {
+              "key": "decide-replenishment",
+              "label": "审批补货任务",
+              "apiPermission": "replenishment:approve"
+            },
+            {
+              "key": "fulfill-replenishment",
+              "label": "补货履约状态流转",
+              "apiPermission": "replenishment:fulfill"
+            },
+            {
+              "key": "manage-replenishment-rules",
+              "label": "维护补货规则",
+              "apiPermission": "replenishment:manage"
+            }
+          ]
+        },
+        {
+          "path": "/replenishment/approval",
+          "title": "审批中心",
+          "icon": "Stamp",
+          "apiPermission": "replenishment:approve",
+          "actions": [
+            {
+              "key": "decide-replenishment",
+              "label": "审批补货计划",
+              "apiPermission": "replenishment:approve"
+            }
+          ]
+        },
+        {
+          "path": "/replenishment/fulfillment",
+          "title": "采购履约",
+          "icon": "Van",
+          "apiPermission": "replenishment:fulfill",
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "M7 内容创作",
+      "items": [
+        {
+          "path": "/content-generation",
+          "title": "内容创作",
+          "icon": "MagicStick",
+          "apiPermission": "content:manage",
+          "actions": [
+            {
+              "key": "use-content-agent",
+              "label": "使用内容创作 Agent",
+              "apiPermission": "agent:content"
+            }
+          ]
+        },
+        {
+          "path": "/content-generation/assets",
+          "title": "素材库",
+          "icon": "Picture",
+          "apiPermission": "content:manage",
+          "actions": []
+        },
+        {
+          "path": "/content-generation/workflows",
+          "title": "ComfyUI 工作流",
+          "icon": "Share",
+          "apiPermission": "content:manage",
+          "actions": [
+            {
+              "key": "create-workflow",
+              "label": "注册 ComfyUI 工作流",
+              "apiPermission": "content:manage"
+            },
+            {
+              "key": "update-workflow",
+              "label": "编辑 ComfyUI 工作流",
+              "apiPermission": "content:manage"
+            },
+            {
+              "key": "delete-workflow",
+              "label": "删除 ComfyUI 工作流",
+              "apiPermission": "content:manage"
+            }
+          ]
+        },
+        {
+          "path": "/content-generation/reviews",
+          "title": "合规与审核",
+          "icon": "CircleCheck",
+          "apiPermission": "content:manage",
+          "actions": [
+            {
+              "key": "review-content",
+              "label": "审核内容",
+              "apiPermission": "content:review"
+            },
+            {
+              "key": "submit-content-review",
+              "label": "提交人工审核结论",
+              "apiPermission": "content:review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "基础数据",
+      "items": [
+        {
+          "path": "/commerce/skus",
+          "title": "SKU 管理",
+          "icon": "Goods",
+          "apiPermission": "product:view",
+          "actions": [
+            {
+              "key": "manage-skus",
+              "label": "维护 SKU",
+              "apiPermission": "product:manage"
+            },
+            {
+              "key": "upload-file",
+              "label": "上传文件",
+              "apiPermission": "file:upload"
+            }
+          ]
+        },
+        {
+          "path": "/supply/suppliers",
+          "title": "供应商",
+          "icon": "OfficeBuilding",
+          "apiPermission": "replenishment:manage",
+          "actions": [
+            {
+              "key": "view-quotes",
+              "label": "查看供应商报价",
+              "apiPermission": "procurement:quote:view"
+            },
+            {
+              "key": "review-quotes",
+              "label": "审核报价偏离",
+              "apiPermission": "procurement:quote:review"
+            }
+          ]
+        },
+        {
+          "path": "/supply/warehouses",
+          "title": "仓库",
+          "icon": "House",
+          "apiPermission": "inventory:view",
+          "actions": []
+        },
+        {
+          "path": "/commerce/products",
+          "title": "商品与 SKU",
+          "icon": "Present",
+          "apiPermission": "product:view",
+          "actions": [
+            {
+              "key": "manage-products",
+              "label": "维护商品信息",
+              "apiPermission": "product:manage"
+            },
+            {
+              "key": "upload-file",
+              "label": "上传文件",
+              "apiPermission": "file:upload"
+            },
+            {
+              "key": "manage-product-skus",
+              "label": "新增商品规格 SKU",
+              "apiPermission": "product:manage"
+            }
+          ]
+        },
+        {
+          "path": "/commerce/orders",
+          "title": "订单",
+          "icon": "ShoppingCart",
+          "apiPermission": "order:view",
+          "actions": []
+        },
+        {
+          "path": "/commerce/inventory",
+          "title": "库存",
+          "icon": "Box",
+          "apiPermission": "inventory:view",
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "系统管理",
+      "items": [
+        {
+          "path": "/system/roles",
+          "title": "角色管理",
+          "icon": "UserFilled",
+          "apiPermission": "system:role:manage",
+          "actions": [
+            {
+              "key": "manage-roles",
+              "label": "维护角色定义",
+              "apiPermission": "system:role:manage"
+            }
+          ]
+        },
+        {
+          "path": "/system/users",
+          "title": "用户管理",
+          "icon": "User",
+          "apiPermission": "system:user:manage",
+          "actions": [
+            {
+              "key": "create-user",
+              "label": "新增用户",
+              "apiPermission": "system:user:manage"
+            },
+            {
+              "key": "toggle-user",
+              "label": "启用/停用用户",
+              "apiPermission": "system:user:manage"
+            }
+          ]
+        },
+        {
+          "path": "/system/user-roles",
+          "title": "用户角色分配",
+          "icon": "Avatar",
+          "apiPermission": "system:user:manage",
+          "actions": [
+            {
+              "key": "assign-user-roles",
+              "label": "分配用户角色",
+              "apiPermission": "system:user:manage"
+            }
+          ]
+        },
+        {
+          "path": "/system/permissions",
+          "title": "权限分配",
+          "icon": "Key",
+          "apiPermission": "system:role:manage",
+          "actions": [
+            {
+              "key": "assign-role-permissions",
+              "label": "保存角色权限",
+              "apiPermission": "system:role:manage"
+            }
+          ]
+        },
+        {
+          "path": "/system/menus",
+          "title": "菜单管理",
+          "icon": "Menu",
+          "apiPermission": "system:role:manage",
+          "actions": []
+        },
+        {
+          "path": "/system/organizations",
+          "title": "组织机构管理",
+          "icon": "OfficeBuilding",
+          "apiPermission": "system:user:manage",
+          "actions": [
+            {
+              "key": "manage-organizations",
+              "label": "维护组织机构",
+              "apiPermission": "system:user:manage"
+            }
+          ]
+        },
+        {
+          "path": "/system/audit",
+          "title": "系统操作日志",
+          "icon": "Memo",
+          "apiPermission": "system:audit:view",
+          "actions": []
+        },
+        {
+          "path": "/system/metrics",
+          "title": "指标管理",
+          "icon": "Odometer",
+          "apiPermission": "bi:query:view",
+          "actions": [
+            {
+              "key": "manage-metrics",
+              "label": "维护指标定义",
+              "apiPermission": "bi:query:manage"
+            }
+          ]
+        },
+        {
+          "path": "/system/metric-data",
+          "title": "指标数据",
+          "icon": "PieChart",
+          "apiPermission": "bi:query:view",
+          "actions": [
+            {
+              "key": "manage-metrics",
+              "label": "维护指标定义",
+              "apiPermission": "bi:query:manage"
+            }
+          ]
+        },
+        {
+          "path": "/system/connectors",
+          "title": "模拟应用系统",
+          "icon": "Connection",
+          "apiPermission": "system:user:manage",
+          "actions": [
+            {
+              "key": "manage-metrics",
+              "label": "维护模拟应用",
+              "apiPermission": "bi:query:manage"
+            },
+            {
+              "key": "manage-system-connectors",
+              "label": "维护系统连接器",
+              "apiPermission": "system:user:manage"
+            }
+          ]
+        },
+        {
+          "path": "/system/tasks",
+          "title": "任务中心",
+          "icon": "Timer",
+          "apiPermission": "task:view",
+          "actions": []
+        },
+        {
+          "path": "/system/agents",
+          "title": "Agent 与 Skills",
+          "icon": "Cpu",
+          "apiPermission": "system:role:manage",
+          "actions": [
+            {
+              "key": "use-cs-agent",
+              "label": "使用客服 Agent",
+              "apiPermission": "agent:customer_service"
+            },
+            {
+              "key": "use-dashboard-agent",
+              "label": "使用 BI 驾驶舱 Agent",
+              "apiPermission": "agent:dashboard"
+            },
+            {
+              "key": "use-bi-agent",
+              "label": "使用智能问数 Agent",
+              "apiPermission": "agent:bi"
+            },
+            {
+              "key": "use-selection-agent",
+              "label": "使用选品 Agent",
+              "apiPermission": "agent:selection"
+            },
+            {
+              "key": "use-forecast-agent",
+              "label": "使用销量预测 Agent",
+              "apiPermission": "agent:forecast"
+            },
+            {
+              "key": "use-replenishment-agent",
+              "label": "使用智能补货 Agent",
+              "apiPermission": "agent:replenishment"
+            },
+            {
+              "key": "use-content-agent",
+              "label": "使用内容创作 Agent",
+              "apiPermission": "agent:content"
+            }
+          ]
+        },
+        {
+          "path": "/system/storage",
+          "title": "文件与存储",
+          "icon": "FolderOpened",
+          "apiPermission": "storage:manage",
+          "actions": [
+            {
+              "key": "upload-file",
+              "label": "上传文件",
+              "apiPermission": "file:upload"
+            },
+            {
+              "key": "delete-file",
+              "label": "删除存储文件",
+              "apiPermission": "file:upload"
+            }
+          ]
+        },
+        {
+          "path": "/system/agent-runs",
+          "title": "Agent 运行记录",
+          "icon": "Connection",
+          "apiPermission": "task:view",
+          "actions": [
+            {
+              "key": "run-selection-agent",
+              "label": "运行选品 Agent",
+              "apiPermission": "agent:selection"
+            },
+            {
+              "key": "run-forecast-agent",
+              "label": "运行预测 Agent",
+              "apiPermission": "agent:forecast"
+            },
+            {
+              "key": "run-replenishment-agent",
+              "label": "运行补货 Agent",
+              "apiPermission": "agent:replenishment"
+            }
+          ]
+        },
+        {
+          "path": "/system/knowledge-bases",
+          "title": "RAG 知识库",
+          "icon": "Collection",
+          "apiPermission": "cs:console:view",
+          "actions": [
+            {
+              "key": "manage-knowledge-documents",
+              "label": "维护知识库文档",
+              "apiPermission": "cs:knowledge:manage"
+            },
+            {
+              "key": "upload-file",
+              "label": "上传知识库原文",
+              "apiPermission": "file:upload"
+            }
+          ]
+        },
+        {
+          "path": "/system/service-status",
+          "title": "服务状态",
+          "icon": "Monitor",
+          "apiPermission": "system:role:manage",
+          "actions": []
+        }
+      ]
+    }
+  ]
+}

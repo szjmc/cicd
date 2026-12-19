@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Noto Sans CJK SC
+skinparam actorStyle awesome
+actor "选品操作员" as Operator
+actor "有评审权限的用户" as Reviewer
+actor "只读用户" as Viewer
+rectangle "选品研究评分系统边界" {
+ usecase "维护研究档案" as P
+ usecase "登记数据来源" as S
+ usecase "录入周度事实" as F
+ usecase "执行 Agent 评分" as A
+ usecase "核验身份、组织和权限" as Auth
+ usecase "检查事实和币种" as Validate
+ usecase "处理缺数据/未知成本" as Missing
+ usecase "查询评分及运行记录" as View
+ usecase "人工评审" as Review
+ usecase "记录测款决策" as Decision
+}
+Operator --> P
+Operator --> S
+Operator --> F
+Operator --> A
+Operator --> Decision
+Viewer --> View
+Reviewer --> Review
+A ..> Auth : <<include>>
+A ..> Validate : <<include>>
+Missing ..> A : <<extend>>
+Review ..> Auth : <<include>>
+Decision ..> Auth : <<include>>
+note bottom
+已实现业务用例：评审和决策是独立接口；
+评分并不自动执行采购或触发图内审批。
+end note
+@enduml

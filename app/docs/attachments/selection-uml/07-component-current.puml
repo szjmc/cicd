@@ -1,0 +1,48 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Noto Sans CJK SC
+package 接入层 {
+[选品分析页] as UI
+}
+package 网关鉴权路由层 {
+[Agent API] as API
+[选品业务 API] as BAPI
+[认证与组织权限] as Auth
+}
+package 工作流调度层 {
+[LangGraph Runner] as Graph
+[RunRecorder] as RR
+}
+package "7个Agent执行层" {
+ [选品 Agent / analyze Skill] as SEL
+ [选品业务服务] as Service
+ [智能客服] as CS
+ [驾驶舱] as Dash
+ [智能问数] as BI
+ [销量预测] as Forecast
+ [智能补货] as Replenish
+ [内容创作] as Content
+}
+package "数据持久&向量知识库层" {
+database "档案 / 事实 / 来源 / 评分" as Biz
+database "运行 / 消息 / 技能执行" as Logs
+database "向量知识库\n评分当前不使用" as KB
+}
+UI --> API : 运行评分
+UI --> BAPI : 维护档案、事实、评审
+API --> Auth
+BAPI --> Auth
+API --> Graph
+Graph --> SEL
+SEL --> Service
+BAPI --> Service : 直连评分/评审
+Graph --> RR
+RR --> Logs
+Service --> Biz
+note bottom of SEL
+其余六个 Agent 在系统中独立存在，
+不是当前选品评分调用链的子 Agent。
+异常经图/API 反向回到页面。
+end note
+@enduml

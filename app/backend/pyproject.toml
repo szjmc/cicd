@@ -1,0 +1,4 @@
+
+[tool.ruff.lint.per-file-ignores]
+# 模型包的 __init__ 是「导入即注册」的汇总入口，F401 是刻意的
+"app/models/__init__.py" = ["F401"]

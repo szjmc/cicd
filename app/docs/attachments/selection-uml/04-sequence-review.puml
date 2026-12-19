@@ -1,0 +1,40 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+autonumber
+actor 评审人 as U
+box 接入层
+participant "选品页面" as UI
+end box
+box 网关鉴权路由层
+participant "Product Selection API" as API
+end box
+box 工作流调度层
+participant "LangGraph" as G
+end box
+box "7个Agent执行层：选品服务" 
+participant "ProductSelectionService" as S
+end box
+box 数据持久&向量知识库层
+database "研究档案 / 评审" as DB
+end box
+U -> UI : 选择 APPROVE / REJECT / REVISE
+UI -> API : POST /profiles/{pid}/review
+note over API,G : 评审走业务直连接口，不经过 LangGraph
+API -> API : 校验 selection:review
+alt 无权限
+ API --> UI : 权限拒绝
+else 权限通过
+ API -> S : review(pid,decision,comment)
+ S -> S : 校验 decision 枚举
+ S -> DB : 按 org_id 查询档案
+ alt 档案不存在或决策非法
+  S --> API : ValueError
+  API --> UI : 400 + detail
+ else 合法
+  S -> DB : 新增评审，更新档案状态并提交
+  S --> API : review_id / decision
+  API --> UI : 200
+ end
+end
+UI --> U : 展示结果
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+class ProductSelectionAgent { +agent_id : string
++run(ctx,payload) }
+class AgentGraphRunner { +run(payload)
+-_guard(state)
+-_plan(state) }
+class SelectionAnalyzeSkill { +execute(ctx,params) }
+class ProductSelectionService { +analyze(profile_id,weights)
++review(profile_id,decision,comment) }
+class ProductResearchProfile { +id : int
++org_id : int
++status : string }
+class ProductWeeklyFact { +profile_id : int
++currency : string
++net_revenue : decimal }
+class ProductResearchSource { +profile_id : int
++payload : JSON }
+class ProductSelectionResult { +profile_id : int
++total_score : float }
+class AgentRun { +id : int
++status : string }
+class SkillExecution { +run_id : int
++status : string }
+ProductSelectionAgent --> AgentGraphRunner : 创建
+AgentGraphRunner --> SelectionAnalyzeSkill : 调用
+SelectionAnalyzeSkill --> ProductSelectionService : 委派
+ProductResearchProfile "1" -- "0..*" ProductWeeklyFact
+ProductResearchProfile "1" -- "0..*" ProductResearchSource
+ProductResearchProfile "1" -- "0..*" ProductSelectionResult
+AgentRun "1" -- "0..*" SkillExecution
+@enduml

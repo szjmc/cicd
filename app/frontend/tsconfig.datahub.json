@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/api/index.ts",
+    "src/router/index.ts",
+    "src/router/menu.ts",
+    "src/views/data-hub/**/*.vue",
+    "src/views/data-hub/**/*.ts",
+    "src/env.d.ts"
+  ]
+}

@@ -1,0 +1,77 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Noto Sans CJK SC
+entity "product_research_profiles" as profile {
+* id : integer <<PK>>
+--
+org_id : integer <<FK>>
+name : string
+status : string
+}
+entity "product_research_sources" as source {
+* id : integer <<PK>>
+--
+org_id : integer
+profile_id : integer <<FK>>
+payload : JSON
+}
+entity "product_weekly_facts" as fact {
+* id : integer <<PK>>
+--
+org_id : integer
+profile_id : integer <<FK>>
+week_start : datetime
+currency : string
+}
+entity "product_selection_results" as result {
+* id : integer <<PK>>
+--
+org_id : integer
+profile_id : integer <<FK>>
+total_score : float
+}
+entity "product_reviews" as review {
+* id : integer <<PK>>
+--
+org_id : integer
+profile_id : integer <<FK>>
+decision : string
+}
+entity "product_test_decisions" as decision {
+* id : integer <<PK>>
+--
+org_id : integer
+profile_id : integer <<FK>>
+decision : string
+}
+entity "agent_runs" as run {
+* id : integer <<PK>>
+--
+org_id : integer
+status : string
+}
+entity "agent_messages" as msg {
+* id : integer <<PK>>
+--
+org_id : integer
+run_id : integer <<FK>>
+}
+entity "skill_executions" as skill {
+* id : integer <<PK>>
+--
+org_id : integer
+run_id : integer <<FK>>
+}
+profile ||--o{ source
+profile ||--o{ fact
+profile ||--o{ result
+profile ||--o{ review
+profile ||--o{ decision
+run ||--o{ msg
+run ||--o{ skill
+note bottom
+实体图仅表达已声明外键；运行记录与档案未声明直接外键。
+每表 org_id 的外键与组织租户隔离需结合服务端过滤检查。
+end note
+@enduml

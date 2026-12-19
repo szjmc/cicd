@@ -1,0 +1,64 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+autonumber
+actor 用户 as U
+box "接入层" #EAF2FF
+participant "选品页面" as UI
+end box
+box "网关鉴权路由层" #EAF9F2
+participant "Agent API" as API
+end box
+box "工作流调度层" #FFF7E8
+participant "LangGraph Runner" as G
+participant "RunRecorder" as R
+end box
+box "7个Agent执行层：选品" #F5EDFF
+participant "selection.analyze" as S
+participant "ProductSelectionService" as B
+end box
+box "数据持久&向量知识库层" #F3F5F7
+database "业务与运行数据" as DB
+end box
+U -> UI : 选择档案，点击运行评分
+UI -> API : POST /agents/product_selection/runs\naction=analyze, profile_id, weights?
+API -> G : run(认证上下文, payload)
+G -> R : start()
+R -> DB : 写入 run 并提交
+G -> G : guard / plan / route
+G -> S : invoke_skill；校验 Skill 权限
+S -> B : analyze(profile_id, weights)
+B -> DB : 按 org_id 查档案与周事实
+alt 档案不存在
+ DB --> B : 无匹配
+ B --> S : ValueError
+ S --> G : 抛出异常
+ G -> R : skill FAILED / finish FAILED
+ R -> DB : 写失败记录（独立提交）
+ G --> API : success=false
+ API --> UI : HTTP 400 + detail
+else 无事实或混币
+ DB --> B : 空事实 / 多个币种
+ B --> S : has_data=false；无评分写入
+ S --> G : 业务结果
+ G -> R : 记录 skill SUCCESS 和 run SUCCESS
+ R -> DB : 写运行记录（独立提交）
+ G --> API : success=true, data.has_data=false
+ API --> UI : 200 + 业务缺数信息
+else 可评分
+ B -> DB : 查询该档案来源的 unit_cost
+ DB --> B : 成本已知或未知
+ B -> B : 确定性计算；缺成本不造利润
+ B -> DB : 新增结果、更新 SCREENED 并提交
+ B --> S : score / recommendation / warnings
+ S --> G : 返回业务结果
+ G -> R : 记录 Skill 与最终运行状态
+ R -> DB : 多次独立提交
+ G --> API : run_id / data / 运行路径
+ API --> UI : 200 结果
+end
+UI --> U : 展示评分或缺数/错误
+note over G,DB
+当前业务结果与运行记录并非统一原子事务；
+失败后重试前须检查实际写入。
+end note
+@enduml

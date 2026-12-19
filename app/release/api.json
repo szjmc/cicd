@@ -1,0 +1,53 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "hub-api",
+    "annotations": {
+      "argocd.argoproj.io/sync-wave": "0"
+    }
+  },
+  "spec": {
+    "selector": {
+      "matchLabels": {
+        "app": "hub-api"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "hub-api"
+        }
+      },
+      "spec": {
+        "imagePullSecrets": [
+          {
+            "name": "harbor-pull"
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "api",
+            "image": "REPLACE",
+            "envFrom": [
+              {
+                "secretRef": {
+                  "name": "hub-env"
+                }
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/api/v1/health",
+                "port": 8000
+              },
+              "timeoutSeconds": 5,
+              "periodSeconds": 10
+            }
+          }
+        ]
+      }
+    }
+  }
+}

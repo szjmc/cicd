@@ -1,0 +1,59 @@
+@startuml
+skinparam defaultFontName Noto Sans CJK SC
+|接入层|
+start
+:选择档案并发起评分;
+|网关鉴权路由层|
+:接收 Agent run 请求;
+if (身份有效?) then (否)
+ :返回认证错误;
+ |接入层|
+ :显示错误;
+ stop
+else (是)
+ |工作流调度层|
+ :guard Agent权限 / plan action / route;
+ if (权限或 action 失败?) then (是)
+  :failed;
+  |网关鉴权路由层|
+  :返回错误;
+  |接入层|
+  :显示失败;
+  stop
+ else (否)
+  |7个Agent执行层|
+  :selection.analyze Skill 校验权限;
+  |数据持久&向量知识库层|
+  :按组织读取档案及周事实;
+  |7个Agent执行层|
+  if (档案不存在?) then (是)
+   :抛出 ValueError;
+   |工作流调度层|
+   :记录失败并返回错误;
+   stop
+  else (否)
+   if (无事实或存在多币种?) then (是)
+    :返回 has_data=false;
+   else (否)
+    |数据持久&向量知识库层|
+    :读取来源中的单位成本;
+    |7个Agent执行层|
+    :计算各维度及利润;
+    if (成本未知?) then (是)
+     :利润置空并警告; 
+     :高分 PRODUCE 改为 REVIEW;
+    endif
+    |数据持久&向量知识库层|
+    :保存评分结果并提交;
+   endif
+   |工作流调度层|
+   :记录技能执行 / finalize;
+   |网关鉴权路由层|
+   :返回 run_id 与业务 data;
+   |接入层|
+   :展示结果或数据缺口;
+   stop
+  endif
+ endif
+endif
+@enduml

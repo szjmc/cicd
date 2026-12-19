@@ -1,0 +1,31 @@
+@startuml
+actor 用户
+participant 页面
+participant "FastAPI /agents" as API
+participant "LangGraph Runner" as G
+participant "selection.analyze" as S
+participant "ProductSelectionService" as B
+database "业务与运行数据" as DB
+用户 -> 页面 : 点击运行评分
+页面 -> API : POST action=analyze + profile_id
+API -> G : run(ctx,payload)
+G -> S : guard → plan → route；权限校验
+S -> B : analyze(profile_id,weights)
+B -> DB : 按org读取档案、事实、来源
+alt 无事实或多币种
+ B --> S : has_data=false（不新增评分）
+else 可评分
+ B -> DB : 保存结果并commit
+ B --> S : score、profit、warnings
+end
+S --> G : 返回业务结果
+G -> DB : 记录技能及运行（独立提交）
+G --> API : SUCCESS + data
+API --> 页面 : 结果 / 业务缺数
+alt Skill异常
+ S --> G : 异常
+ G -> DB : 失败记录
+ G --> API : failed
+ API --> 页面 : HTTP错误
+end
+@enduml
